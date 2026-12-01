@@ -12,7 +12,8 @@ CREATE TABLE compte (
     date_inscription DATETIME NOT NULL,
     date_acceptation_cgu DATETIME NOT NULL,
     nb_echecs_connexion INT NOT NULL DEFAULT 0,
-    bloque_jusqua DATETIME
+    bloque_jusqua DATETIME, 
+    role VARCHAR(25) NOT NULL DEFAULT 'user'
 );
 
 CREATE TABLE jeton_verification (

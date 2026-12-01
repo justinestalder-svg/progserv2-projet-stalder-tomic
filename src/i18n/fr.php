@@ -62,6 +62,7 @@ return [
     'menu_favoris' => 'Mes favoris',
     'menu_reglages' => 'Réglages',
     'menu_deconnexion' => 'Se déconnecter',
+    'menu_admin' => 'Administration',
 
     // Page d'accueil
     'accueil_accroche' => 'Ta prochaine date commence par une chanson.',
@@ -176,4 +177,16 @@ return [
     'matchs_partager' => '+ Partager le mien',
     'matchs_partage_ok' => 'Partagé ✓',
     'matchs_details' => 'Compatibilité et idées de date →',
+
+    // Accès refusé (403)
+    'acces_refuse_titre' => 'Accès refusé',
+    'acces_refuse_message' => "Tu n'as pas le droit de voir cette page.",
+    'acces_refuse_retour' => "← Retour à l'accueil",
+
+    // Administration
+    'admin_titre' => 'Tous les comptes',
+    'admin_pseudo' => 'Pseudo',
+    'admin_email' => 'E-mail',
+    'admin_role' => 'Rôle',
+    'admin_date_inscription' => "Date d'inscription",
 ];

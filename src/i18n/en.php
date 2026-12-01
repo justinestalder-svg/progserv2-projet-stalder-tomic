@@ -62,6 +62,7 @@ return [
     'menu_favoris' => 'My favourites',
     'menu_reglages' => 'Settings',
     'menu_deconnexion' => 'Log out',
+    'menu_admin' => 'Administration',
 
     // Home page
     'accueil_accroche' => 'Your next date starts with a song.',
@@ -176,4 +177,16 @@ return [
     'matchs_partager' => '+ Share mine',
     'matchs_partage_ok' => 'Shared ✓',
     'matchs_details' => 'Compatibility and date ideas →',
+
+    // Access denied (403)
+    'acces_refuse_titre' => 'Access denied',
+    'acces_refuse_message' => "You're not allowed to see this page.",
+    'acces_refuse_retour' => '← Back to home',
+
+    // Administration
+    'admin_titre' => 'All accounts',
+    'admin_pseudo' => 'Username',
+    'admin_email' => 'E-mail',
+    'admin_role' => 'Role',
+    'admin_date_inscription' => 'Sign-up date',
 ];

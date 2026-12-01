@@ -74,6 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // On connecte directement la personne, sans repasser par la connexion
         $_SESSION['id_compte'] = $idCompte;
         $_SESSION['pseudo'] = $pseudo;
+        $_SESSION['role'] = $compte->getRole();
 
         // On l'envoie sur sa page privée
         header('Location: index.php');
