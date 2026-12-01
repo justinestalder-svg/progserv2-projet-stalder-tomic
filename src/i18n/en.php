@@ -24,6 +24,8 @@ return [
     'inscription_bouton' => 'Create my account',
     'inscription_deja_compte' => 'Already have an account?',
     'inscription_lien_connexion' => 'Log in',
+    'placeholder_email' => 'you@mail.com',
+    'placeholder_pseudo' => 'e.g. lea.vinyl',
 
     // Sign-up errors
     'erreur_pseudo' => '3 to 20 characters: letters, numbers, dot or underscore.',
@@ -102,6 +104,7 @@ return [
     'erreur_photo_taille' => 'The picture is too big (5 MB maximum).',
     'erreur_photo_format' => 'The picture must be a JPG or PNG image.',
     'erreur_instagram' => '2 to 30 characters: letters, numbers, dot or underscore.',
+    'erreur_donnees_invalides' => 'Some information is not valid. Please check and try again.',
 
     // Settings
     'reglages_titre' => 'Settings',

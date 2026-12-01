@@ -24,6 +24,8 @@ return [
     'inscription_bouton' => 'Créer mon compte',
     'inscription_deja_compte' => 'Déjà un compte ?',
     'inscription_lien_connexion' => 'Se connecter',
+    'placeholder_email' => 'toi@mail.com',
+    'placeholder_pseudo' => 'ex. lea.vinyl',
 
     // Erreurs de l'inscription
     'erreur_pseudo' => '3 à 20 caractères : lettres, chiffres, point ou tiret bas.',
@@ -102,6 +104,7 @@ return [
     'erreur_photo_taille' => 'La photo est trop lourde (5 Mo maximum).',
     'erreur_photo_format' => 'La photo doit être une image JPG ou PNG.',
     'erreur_instagram' => "2 à 30 caractères : lettres, chiffres, point ou tiret bas.",
+    'erreur_donnees_invalides' => "Certaines informations ne sont pas valides. Vérifie et réessaie.",
 
     // Réglages
     'reglages_titre' => 'Réglages',

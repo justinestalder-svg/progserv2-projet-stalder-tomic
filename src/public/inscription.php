@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="post">
         <div>
             <label for="pseudo"><?= htmlspecialchars($textes['inscription_pseudo']) ?></label>
-            <input type="text" id="pseudo" name="pseudo" placeholder="ex. lea.vinyl"
+            <input type="text" id="pseudo" name="pseudo" placeholder="<?= htmlspecialchars($textes['placeholder_pseudo']) ?>"
                 minlength="3" maxlength="20" required
                 value="<?= htmlspecialchars($pseudo) ?>">
             <?php if (isset($erreurs['pseudo'])) { ?>
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div>
             <label for="email"><?= htmlspecialchars($textes['inscription_email']) ?></label>
-            <input type="email" id="email" name="email" placeholder="toi@mail.com" required
+            <input type="email" id="email" name="email" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>" required
                 value="<?= htmlspecialchars($email) ?>">
             <?php if (isset($erreurs['email'])) { ?>
                 <p><?= htmlspecialchars($erreurs['email']) ?></p>
