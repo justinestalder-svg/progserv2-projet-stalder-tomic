@@ -11,19 +11,6 @@ class ProfilManager implements ProfilManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base (tableau) en objet Profil
-    private function creerProfil(array $donnees): Profil {
-        return new Profil(
-            $donnees['id_profil'],
-            $donnees['genre'],
-            new \DateTime($donnees['date_naissance']),
-            $donnees['photo_profil'],
-            $donnees['nom_instagram'],
-            $donnees['ville'],
-            $donnees['id_compte']
-        );
-    }
-
     public function getProfils(): array {
         $sql = "SELECT * FROM profil";
 
@@ -36,7 +23,15 @@ class ProfilManager implements ProfilManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerProfil($ligne);
+            $resultats[] = new Profil(
+                $ligne['id_profil'],
+                $ligne['genre'],
+                new \DateTime($ligne['date_naissance']),
+                $ligne['photo_profil'],
+                $ligne['nom_instagram'],
+                $ligne['ville'],
+                $ligne['id_compte']
+            );
         }
 
         return $resultats;    }
@@ -51,7 +46,15 @@ class ProfilManager implements ProfilManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerProfil($ligne);
+            return new Profil(
+                $ligne['id_profil'],
+                $ligne['genre'],
+                new \DateTime($ligne['date_naissance']),
+                $ligne['photo_profil'],
+                $ligne['nom_instagram'],
+                $ligne['ville'],
+                $ligne['id_compte']
+            );
         }
 
         return null;    }
@@ -66,7 +69,15 @@ class ProfilManager implements ProfilManagerInterface {
 
         $ligne = $stmt->fetch();
         if ($ligne) {
-            return $this->creerProfil($ligne);
+            return new Profil(
+                $ligne['id_profil'],
+                $ligne['genre'],
+                new \DateTime($ligne['date_naissance']),
+                $ligne['photo_profil'],
+                $ligne['nom_instagram'],
+                $ligne['ville'],
+                $ligne['id_compte']
+            );
         }
 
         return null;

@@ -11,29 +11,7 @@ class CompteManager implements CompteManagerInterface {
         $this->database = new Database();
     }
 
-    
-    // Transforme une ligne de la base (tableau) en objet Compte
-    private function creerCompte(array $donnees): Compte {
-        // bloque_jusqua peut être vide (null) dans la base
-        $bloqueJusqua = null;
-        if ($donnees['bloque_jusqua'] !== null) {
-            $bloqueJusqua = new \DateTime($donnees['bloque_jusqua']);
-        }
-
-        return new Compte(
-            $donnees['id_compte'],
-            $donnees['pseudo'],
-            $donnees['email'],
-            $donnees['mot_de_passe_hash'],
-            $donnees['langue'],
-            (bool) $donnees['email_confirme'],
-            new \DateTime($donnees['date_inscription']),
-            new \DateTime($donnees['date_acceptation_cgu']),
-            $donnees['nb_echecs_connexion'],
-            $bloqueJusqua
-        );
-    }
-    //j'ai remplacer la boucle par un foreach
+    // Récupérer tous les comptes
     public function getComptes(): array {
         $sql = "SELECT * FROM compte";
 
@@ -45,7 +23,24 @@ class CompteManager implements CompteManagerInterface {
         $comptes = [];
 
         foreach ($lignes as $ligne) {
-            $compte = $this->creerCompte($ligne);
+            // bloque_jusqua peut être vide (null) dans la base
+            $bloqueJusqua = null;
+            if ($ligne['bloque_jusqua'] !== null) {
+                $bloqueJusqua = new \DateTime($ligne['bloque_jusqua']);
+            }
+
+            $compte = new Compte(
+                $ligne['id_compte'],
+                $ligne['pseudo'],
+                $ligne['email'],
+                $ligne['mot_de_passe_hash'],
+                $ligne['langue'],
+                (bool) $ligne['email_confirme'],
+                new \DateTime($ligne['date_inscription']),
+                new \DateTime($ligne['date_acceptation_cgu']),
+                $ligne['nb_echecs_connexion'],
+                $bloqueJusqua
+            );
             $comptes[] = $compte;
         }
 
@@ -60,9 +55,25 @@ class CompteManager implements CompteManagerInterface {
         $stmt->execute();
 
         $ligne = $stmt->fetch();
-        //j'ai changer aussi ici
         if ($ligne) {
-            return $this->creerCompte($ligne);
+            // bloque_jusqua peut être vide (null) dans la base
+            $bloqueJusqua = null;
+            if ($ligne['bloque_jusqua'] !== null) {
+                $bloqueJusqua = new \DateTime($ligne['bloque_jusqua']);
+            }
+
+            return new Compte(
+                $ligne['id_compte'],
+                $ligne['pseudo'],
+                $ligne['email'],
+                $ligne['mot_de_passe_hash'],
+                $ligne['langue'],
+                (bool) $ligne['email_confirme'],
+                new \DateTime($ligne['date_inscription']),
+                new \DateTime($ligne['date_acceptation_cgu']),
+                $ligne['nb_echecs_connexion'],
+                $bloqueJusqua
+            );
         }
 
         return null;
@@ -77,7 +88,24 @@ class CompteManager implements CompteManagerInterface {
 
         $ligne = $stmt->fetch();
         if ($ligne) {
-            return $this->creerCompte($ligne);
+            // bloque_jusqua peut être vide (null) dans la base
+            $bloqueJusqua = null;
+            if ($ligne['bloque_jusqua'] !== null) {
+                $bloqueJusqua = new \DateTime($ligne['bloque_jusqua']);
+            }
+
+            return new Compte(
+                $ligne['id_compte'],
+                $ligne['pseudo'],
+                $ligne['email'],
+                $ligne['mot_de_passe_hash'],
+                $ligne['langue'],
+                (bool) $ligne['email_confirme'],
+                new \DateTime($ligne['date_inscription']),
+                new \DateTime($ligne['date_acceptation_cgu']),
+                $ligne['nb_echecs_connexion'],
+                $bloqueJusqua
+            );
         }
 
         return null;
@@ -93,7 +121,24 @@ class CompteManager implements CompteManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerCompte($ligne);
+            // bloque_jusqua peut être vide (null) dans la base
+            $bloqueJusqua = null;
+            if ($ligne['bloque_jusqua'] !== null) {
+                $bloqueJusqua = new \DateTime($ligne['bloque_jusqua']);
+            }
+
+            return new Compte(
+                $ligne['id_compte'],
+                $ligne['pseudo'],
+                $ligne['email'],
+                $ligne['mot_de_passe_hash'],
+                $ligne['langue'],
+                (bool) $ligne['email_confirme'],
+                new \DateTime($ligne['date_inscription']),
+                new \DateTime($ligne['date_acceptation_cgu']),
+                $ligne['nb_echecs_connexion'],
+                $bloqueJusqua
+            );
         }
 
         return null;    

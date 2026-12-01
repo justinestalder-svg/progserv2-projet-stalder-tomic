@@ -11,35 +11,6 @@ class MatchDuoManager implements MatchDuoManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base (tableau) en objet MatchDuo, avec ses scores par genre
-    private function creerMatch(array $donnees): MatchDuo {
-        $match = new MatchDuo(
-            $donnees['id_match'],
-            $donnees['score_global'],
-            $donnees['nb_sons_communs'],
-            new \DateTime($donnees['date_match']),
-            $donnees['titre_duo'],
-            $donnees['texte_analyse'],
-            $donnees['id_profil_1'],
-            $donnees['id_profil_2']
-        );
-
-        // On ajoute les scores par genre, qui sont dans la table score_genre
-        $sql = "SELECT id_genre, score_genre FROM score_genre WHERE id_match = :id_match";
-
-        $stmt = $this->database->getPdo()->prepare($sql);
-        $stmt->bindValue(':id_match', $donnees['id_match']);
-        $stmt->execute();
-
-        $lignes = $stmt->fetchAll();
-
-        foreach ($lignes as $ligne) {
-            $match->setScoreGenre($ligne['id_genre'], $ligne['score_genre']);
-        }
-
-        return $match;
-    }
-
     // Tous les matchs d'un profil, qu'il soit en position 1 ou 2 (pour la page « Mes matchs »)
     public function getMatchsByProfilId(int $idProfil): array {
         $sql = "SELECT * FROM matchs
@@ -55,7 +26,31 @@ class MatchDuoManager implements MatchDuoManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerMatch($ligne);
+            $match = new MatchDuo(
+                $ligne['id_match'],
+                $ligne['score_global'],
+                $ligne['nb_sons_communs'],
+                new \DateTime($ligne['date_match']),
+                $ligne['titre_duo'],
+                $ligne['texte_analyse'],
+                $ligne['id_profil_1'],
+                $ligne['id_profil_2']
+            );
+
+            // On ajoute les scores par genre, qui sont dans la table score_genre
+            $sqlScores = "SELECT id_genre, score_genre FROM score_genre WHERE id_match = :id_match";
+
+            $stmtScores = $this->database->getPdo()->prepare($sqlScores);
+            $stmtScores->bindValue(':id_match', $ligne['id_match']);
+            $stmtScores->execute();
+
+            $lignesScores = $stmtScores->fetchAll();
+
+            foreach ($lignesScores as $ligneScore) {
+                $match->setScoreGenre($ligneScore['id_genre'], $ligneScore['score_genre']);
+            }
+
+            $resultats[] = $match;
         }
 
         return $resultats;
@@ -71,7 +66,31 @@ class MatchDuoManager implements MatchDuoManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerMatch($ligne);
+            $match = new MatchDuo(
+                $ligne['id_match'],
+                $ligne['score_global'],
+                $ligne['nb_sons_communs'],
+                new \DateTime($ligne['date_match']),
+                $ligne['titre_duo'],
+                $ligne['texte_analyse'],
+                $ligne['id_profil_1'],
+                $ligne['id_profil_2']
+            );
+
+            // On ajoute les scores par genre, qui sont dans la table score_genre
+            $sqlScores = "SELECT id_genre, score_genre FROM score_genre WHERE id_match = :id_match";
+
+            $stmtScores = $this->database->getPdo()->prepare($sqlScores);
+            $stmtScores->bindValue(':id_match', $ligne['id_match']);
+            $stmtScores->execute();
+
+            $lignesScores = $stmtScores->fetchAll();
+
+            foreach ($lignesScores as $ligneScore) {
+                $match->setScoreGenre($ligneScore['id_genre'], $ligneScore['score_genre']);
+            }
+
+            return $match;
         }
 
         return null;    
@@ -88,7 +107,31 @@ class MatchDuoManager implements MatchDuoManagerInterface {
 
         $ligne = $stmt->fetch();
         if ($ligne) {
-            return $this->creerMatch($ligne);
+            $match = new MatchDuo(
+                $ligne['id_match'],
+                $ligne['score_global'],
+                $ligne['nb_sons_communs'],
+                new \DateTime($ligne['date_match']),
+                $ligne['titre_duo'],
+                $ligne['texte_analyse'],
+                $ligne['id_profil_1'],
+                $ligne['id_profil_2']
+            );
+
+            // On ajoute les scores par genre, qui sont dans la table score_genre
+            $sqlScores = "SELECT id_genre, score_genre FROM score_genre WHERE id_match = :id_match";
+
+            $stmtScores = $this->database->getPdo()->prepare($sqlScores);
+            $stmtScores->bindValue(':id_match', $ligne['id_match']);
+            $stmtScores->execute();
+
+            $lignesScores = $stmtScores->fetchAll();
+
+            foreach ($lignesScores as $ligneScore) {
+                $match->setScoreGenre($ligneScore['id_genre'], $ligneScore['score_genre']);
+            }
+
+            return $match;
         }
 
         return null;

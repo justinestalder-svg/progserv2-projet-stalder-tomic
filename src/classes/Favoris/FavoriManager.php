@@ -12,14 +12,7 @@ class FavoriManager implements FavoriManagerInterface {
         $this->database = new Database();
     }
 
-    // Transformer une ligne SQL en objet Favori
-    private function creerFavori(array $donnees): Favori {
-        return new Favori(
-            (int) $donnees['id_profil'],
-            (int) $donnees['id_extrait'],
-            new \DateTimeImmutable($donnees['date_ajout'])
-        );
-    }
+    
 
     // Récupérer tous les favoris
     public function getFavoris(): array {
@@ -34,7 +27,11 @@ class FavoriManager implements FavoriManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerFavori($ligne);
+            $resultats[] = new Favori(
+                (int) $ligne['id_profil'],
+                (int) $ligne['id_extrait'],
+                new \DateTimeImmutable($ligne['date_ajout'])
+            );
         }
 
         return $resultats;
@@ -57,7 +54,11 @@ class FavoriManager implements FavoriManagerInterface {
         $ligne = $stmt->fetch(\PDO::FETCH_ASSOC);
 
         if ($ligne) {
-            return $this->creerFavori($ligne);
+            return new Favori(
+                (int) $ligne['id_profil'],
+                (int) $ligne['id_extrait'],
+                new \DateTimeImmutable($ligne['date_ajout'])
+            );
         }
 
         return null;
@@ -79,7 +80,11 @@ class FavoriManager implements FavoriManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerFavori($ligne);
+            $resultats[] = new Favori(
+                (int) $ligne['id_profil'],
+                (int) $ligne['id_extrait'],
+                new \DateTimeImmutable($ligne['date_ajout'])
+            );
         }
 
         return $resultats;

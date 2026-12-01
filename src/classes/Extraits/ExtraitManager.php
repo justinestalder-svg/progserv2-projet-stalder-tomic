@@ -11,18 +11,7 @@ class ExtraitManager implements ExtraitManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base en objet Extrait
-    private function creerExtrait(array $donnees): Extrait {
-        return new Extrait(
-            (int) $donnees['id_extrait'],
-            $donnees['titre'],
-            $donnees['artiste'],
-            (int) $donnees['duree_secondes'],
-            $donnees['url_audio'],
-            $donnees['couleur_pochette'],
-            (int) $donnees['id_genre']
-        );
-    }
+
 
     // Récupérer tous les extraits
     public function getExtraits(): array {
@@ -37,11 +26,19 @@ class ExtraitManager implements ExtraitManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerExtrait($ligne);
+            $resultats[] = new Extrait(
+                (int) $ligne['id_extrait'],
+                $ligne['titre'],
+                $ligne['artiste'],
+                (int) $ligne['duree_secondes'],
+                $ligne['url_audio'],
+                $ligne['couleur_pochette'],
+                (int) $ligne['id_genre']
+            );
         }
 
         return $resultats;    
-        }
+    }
 
     // Récupérer un extrait par son identifiant
     public function getExtraitById(int $id): ?Extrait {
@@ -54,7 +51,15 @@ class ExtraitManager implements ExtraitManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerExtrait($ligne);
+            return new Extrait(
+                (int) $ligne['id_extrait'],
+                $ligne['titre'],
+                $ligne['artiste'],
+                (int) $ligne['duree_secondes'],
+                $ligne['url_audio'],
+                $ligne['couleur_pochette'],
+                (int) $ligne['id_genre']
+            );
         }
 
         return null;

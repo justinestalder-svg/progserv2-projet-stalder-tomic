@@ -11,13 +11,7 @@ class GenreMusicalManager implements GenreMusicalManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base en objet GenreMusical
-    private function creerGenreMusical(array $donnees): GenreMusical {
-        return new GenreMusical(
-            (int) $donnees['id_genre'],
-            $donnees['libelle']
-        );
-    }
+
 
     // Récupérer tous les genres musicaux
     public function getGenresMusicaux(): array {
@@ -31,11 +25,15 @@ class GenreMusicalManager implements GenreMusicalManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerGenreMusical($ligne);
+            $resultats[] = new GenreMusical(
+                (int) $ligne['id_genre'],
+                $ligne['libelle']
+            );
         }
 
-        return $resultats;    
-        }
+        return $resultats;
+    }
+
 
     // Récupérer un genre par son identifiant
     public function getGenreMusicalById(int $id): ?GenreMusical {
@@ -48,7 +46,10 @@ class GenreMusicalManager implements GenreMusicalManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerGenreMusical($ligne);
+            return new GenreMusical(
+                (int) $ligne['id_genre'],
+                $ligne['libelle']
+            );
         }
 
         return null;

@@ -10,15 +10,9 @@ class SerieManager implements SerieManagerInterface {
 
     public function __construct() {
         $this->database = new Database();
+        
     }
-
-    // Transforme une ligne SQL en objet Serie
-    private function creerSerie(array $donnees): Serie {
-        return new Serie(
-            (int) $donnees['id_serie'],
-            $donnees['nom']
-        );
-    }
+    
 
     // Récupérer toutes les séries
     public function getSeries(): array {
@@ -33,7 +27,10 @@ class SerieManager implements SerieManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerSerie($ligne);
+            $resultats[] = new Serie(
+                (int) $ligne['id_serie'],
+                $ligne['nom']
+            );
         }
 
         return $resultats;
@@ -50,10 +47,14 @@ class SerieManager implements SerieManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerSerie($ligne);
+            return new Serie(
+                (int) $ligne['id_serie'],
+                $ligne['nom']
+            );
         }
 
-        return null;   }
+        return null;
+    }
 
     // Ajouter une série
     public function addSerie(Serie $serie): int {
