@@ -1,10 +1,5 @@
 <?php
-// Cookie de session protégé : le JavaScript ne peut pas le lire (httponly)
-// et il n'est pas envoyé par les autres sites (samesite)
-session_set_cookie_params([
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
+
 session_start();
 
 require_once __DIR__ . '/../utils/autoloader.php';
@@ -58,10 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($erreurs)) {
         $compte->setMotDePasseHash(password_hash($nouveauMotDePasse, PASSWORD_DEFAULT));
         $compteManager->updateCompte($compte);
-
-        // Nouvel identifiant de session, par sécurité
-        session_regenerate_id(true);
-
+        
         $succes = true;
     }
 }

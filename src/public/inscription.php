@@ -1,10 +1,5 @@
 <?php
-// Cookie de session protégé : le JavaScript ne peut pas le lire (httponly)
-// et il n'est pas envoyé par les autres sites (samesite)
-session_set_cookie_params([
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
+
 // On démarre la session (avant tout HTML)
 session_start();
 
@@ -77,7 +72,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $idCompte = $compteManager->addCompte($compte);
 
         // On connecte directement la personne, sans repasser par la connexion
-        session_regenerate_id(true);
         $_SESSION['id_compte'] = $idCompte;
         $_SESSION['pseudo'] = $pseudo;
 

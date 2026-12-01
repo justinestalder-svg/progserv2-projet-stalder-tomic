@@ -1,12 +1,8 @@
 <?php
-// Cookie de session protégé : le JavaScript ne peut pas le lire (httponly)
-// et il n'est pas envoyé par les autres sites (samesite)
-session_set_cookie_params([
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
-// On démarre la session (avant tout HTML)
+// Démarre la session
 session_start();
+
+
 
 require_once __DIR__ . '/../utils/autoloader.php';
 require_once __DIR__ . '/../utils/langue.php';
@@ -46,8 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $compte->setBloqueJusqua(null);
             $compteManager->updateCompte($compte);
 
-            // Nouvel identifiant de session, pour plus de sécurité
-            session_regenerate_id(true);
+           
 
             // On garde la personne connectée dans la session
             $_SESSION['id_compte'] = $compte->getId();
