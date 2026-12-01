@@ -5,6 +5,8 @@ namespace Comptes;
 class Compte {
     // Langues proposées par SoundMatch
     const LANGUES = ['fr', 'en'];
+    // Rôles possibles
+    const ROLES = ['user', 'admin'];
 
     // Propriétés privées (encapsulation), une par colonne de la table `compte`
     private ?int $id;
@@ -17,6 +19,7 @@ class Compte {
     private \DateTime $dateAcceptationCgu;
     private int $nbEchecsConnexion;
     private ?\DateTime $bloqueJusqua;
+    private string $role;
 
     public function __construct(
         ?int $id,
@@ -28,7 +31,8 @@ class Compte {
         \DateTime $dateInscription,
         \DateTime $dateAcceptationCgu,
         int $nbEchecsConnexion = 0,
-        ?\DateTime $bloqueJusqua = null
+        ?\DateTime $bloqueJusqua = null,
+        string $role = 'user'
     ) {
         $this->id = $id;
         $this->setPseudo($pseudo);
@@ -40,6 +44,7 @@ class Compte {
         $this->dateAcceptationCgu = $dateAcceptationCgu;
         $this->nbEchecsConnexion = $nbEchecsConnexion;
         $this->bloqueJusqua = $bloqueJusqua;
+        $this->role = $role;
     }
 
     // Getters
@@ -53,6 +58,7 @@ class Compte {
     public function getDateAcceptationCgu(): \DateTime { return $this->dateAcceptationCgu; }
     public function getNbEchecsConnexion(): int { return $this->nbEchecsConnexion; }
     public function getBloqueJusqua(): ?\DateTime { return $this->bloqueJusqua; }
+    public function getRole(): string { return $this->role; }
 
     // Setters, avec vérification des données
     public function setId(int $id): void {

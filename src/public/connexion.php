@@ -47,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // On garde la personne connectée dans la session
             $_SESSION['id_compte'] = $compte->getId();
             $_SESSION['pseudo'] = $compte->getPseudo();
+            $_SESSION['role'] = $compte->getRole();
 
             // On l'envoie sur sa page privée
             header('Location: index.php');

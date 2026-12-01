@@ -39,7 +39,9 @@ class CompteManager implements CompteManagerInterface {
                 new \DateTime($ligne['date_inscription']),
                 new \DateTime($ligne['date_acceptation_cgu']),
                 $ligne['nb_echecs_connexion'],
-                $bloqueJusqua
+                $bloqueJusqua,
+                $ligne['role']
+            
             );
             $comptes[] = $compte;
         }
@@ -72,7 +74,8 @@ class CompteManager implements CompteManagerInterface {
                 new \DateTime($ligne['date_inscription']),
                 new \DateTime($ligne['date_acceptation_cgu']),
                 $ligne['nb_echecs_connexion'],
-                $bloqueJusqua
+                $bloqueJusqua,
+                $ligne['role']
             );
         }
 
@@ -104,7 +107,8 @@ class CompteManager implements CompteManagerInterface {
                 new \DateTime($ligne['date_inscription']),
                 new \DateTime($ligne['date_acceptation_cgu']),
                 $ligne['nb_echecs_connexion'],
-                $bloqueJusqua
+                $bloqueJusqua,
+                $ligne['role']
             );
         }
 
@@ -137,7 +141,8 @@ class CompteManager implements CompteManagerInterface {
                 new \DateTime($ligne['date_inscription']),
                 new \DateTime($ligne['date_acceptation_cgu']),
                 $ligne['nb_echecs_connexion'],
-                $bloqueJusqua
+                $bloqueJusqua,
+                $ligne['role']
             );
         }
 

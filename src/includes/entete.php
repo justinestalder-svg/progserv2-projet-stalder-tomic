@@ -15,6 +15,9 @@
         <a href="favoris.php"><?= htmlspecialchars($textes['menu_favoris']) ?></a>
         <a href="?langue=fr">FR</a> | <a href="?langue=en">EN</a>
         <a href="reglages.php"><?= htmlspecialchars($textes['menu_reglages']) ?></a>
+        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') { ?>
+            <a href="admin.php"><?= htmlspecialchars($textes['menu_admin']) ?></a>
+        <?php } ?>
         <a href="deconnexion.php"><?= htmlspecialchars($textes['menu_deconnexion']) ?></a>
     </nav>
 </header>
