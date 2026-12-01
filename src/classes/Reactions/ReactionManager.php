@@ -12,16 +12,6 @@ class ReactionManager implements ReactionManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne SQL en objet Reaction
-    private function creerReaction(array $donnees): Reaction {
-        return new Reaction(
-            (int) $donnees['id_session'],
-            (int) $donnees['id_extrait'],
-            $donnees['choix'],
-            new \DateTimeImmutable($donnees['date_reaction'])
-        );
-    }
-
     // Récupérer toutes les réactions
     public function getReactions(): array {
         $sql = "SELECT * FROM reaction";
@@ -35,7 +25,12 @@ class ReactionManager implements ReactionManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerReaction($ligne);
+            $resultats[] = new Reaction(
+                (int) $ligne['id_session'],
+                (int) $ligne['id_extrait'],
+                $ligne['choix'],
+                new \DateTimeImmutable($ligne['date_reaction'])
+            );
         }
 
         return $resultats;
@@ -58,7 +53,12 @@ class ReactionManager implements ReactionManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerReaction($ligne);
+            return new Reaction(
+                (int) $ligne['id_session'],
+                (int) $ligne['id_extrait'],
+                $ligne['choix'],
+                new \DateTimeImmutable($ligne['date_reaction'])
+            );
         }
 
         return null; }
@@ -76,7 +76,12 @@ class ReactionManager implements ReactionManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerReaction($ligne);
+            $resultats[] = new Reaction(
+                (int) $ligne['id_session'],
+                (int) $ligne['id_extrait'],
+                $ligne['choix'],
+                new \DateTimeImmutable($ligne['date_reaction'])
+            );
         }
 
         return $resultats;

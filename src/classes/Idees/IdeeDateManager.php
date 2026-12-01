@@ -18,7 +18,20 @@ class IdeeDateManager implements IdeeDateManagerInterface {
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
 
-        return $this->convertirEnObjets($stmt->fetchAll(PDO::FETCH_ASSOC));
+        $lignes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $idees = [];
+
+        foreach ($lignes as $ligne) {
+            $idees[] = new IdeeDate(
+                (int) $ligne['id_idee'],
+                (int) $ligne['id_genre'],
+                $ligne['titre'],
+                $ligne['description']
+            );
+        }
+
+        return $idees;
     }
 
     public function getIdeeDateById(int $idIdee): ?IdeeDate {
@@ -27,10 +40,15 @@ class IdeeDateManager implements IdeeDateManagerInterface {
         );
 
         $stmt->execute([':id' => $idIdee]);
-        $donnees = $stmt->fetch(PDO::FETCH_ASSOC);
+        $ligne = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($donnees) {
-            return $this->creerObjet($donnees);
+        if ($ligne) {
+            return new IdeeDate(
+                (int) $ligne['id_idee'],
+                (int) $ligne['id_genre'],
+                $ligne['titre'],
+                $ligne['description']
+            );
         }
 
         return null;
@@ -43,7 +61,20 @@ class IdeeDateManager implements IdeeDateManagerInterface {
 
         $stmt->execute([':id' => $idGenre]);
 
-        return $this->convertirEnObjets($stmt->fetchAll(PDO::FETCH_ASSOC));
+        $lignes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        $idees = [];
+
+        foreach ($lignes as $ligne) {
+            $idees[] = new IdeeDate(
+                (int) $ligne['id_idee'],
+                (int) $ligne['id_genre'],
+                $ligne['titre'],
+                $ligne['description']
+            );
+        }
+
+        return $idees;
     }
 
     public function addIdeeDate(IdeeDate $ideeDate): bool {
@@ -82,24 +113,5 @@ class IdeeDateManager implements IdeeDateManagerInterface {
         );
 
         return $stmt->execute([':id' => $idIdee]);
-    }
-
-    private function creerObjet(array $donnees): IdeeDate {
-        return new IdeeDate(
-            (int) $donnees['id_idee'],
-            (int) $donnees['id_genre'],
-            $donnees['titre'],
-            $donnees['description']
-        );
-    }
-
-    private function convertirEnObjets(array $lignes): array {
-        $idees = [];
-
-        foreach ($lignes as $ligne) {
-            $idees[] = $this->creerObjet($ligne);
-        }
-
-        return $idees;
     }
 }

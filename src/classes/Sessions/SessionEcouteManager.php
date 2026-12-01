@@ -12,17 +12,6 @@ class SessionEcouteManager implements SessionEcouteManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne SQL en objet SessionEcoute
-    private function creerSession(array $donnees): SessionEcoute {
-        return new SessionEcoute(
-            (int) $donnees['id_session'],
-            new \DateTimeImmutable($donnees['date_debut']),
-            $donnees['statut'],
-            (int) $donnees['id_profil'],
-            (int) $donnees['id_serie']
-        );
-    }
-
     // Récupérer toutes les sessions
     public function getSessionsEcoute(): array {
         $sql = "SELECT * FROM session_ecoute";
@@ -36,7 +25,13 @@ class SessionEcouteManager implements SessionEcouteManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerSession($ligne);
+            $resultats[] = new SessionEcoute(
+                (int) $ligne['id_session'],
+                new \DateTimeImmutable($ligne['date_debut']),
+                $ligne['statut'],
+                (int) $ligne['id_profil'],
+                (int) $ligne['id_serie']
+            );
         }
 
         return $resultats;
@@ -54,7 +49,13 @@ class SessionEcouteManager implements SessionEcouteManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerSession($ligne);
+            return new SessionEcoute(
+                (int) $ligne['id_session'],
+                new \DateTimeImmutable($ligne['date_debut']),
+                $ligne['statut'],
+                (int) $ligne['id_profil'],
+                (int) $ligne['id_serie']
+            );
         }
 
         return null;
@@ -71,7 +72,13 @@ class SessionEcouteManager implements SessionEcouteManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerSession($ligne);
+            return new SessionEcoute(
+                (int) $ligne['id_session'],
+                new \DateTimeImmutable($ligne['date_debut']),
+                $ligne['statut'],
+                (int) $ligne['id_profil'],
+                (int) $ligne['id_serie']
+            );
         }
 
         return null;

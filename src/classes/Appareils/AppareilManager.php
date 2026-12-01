@@ -11,21 +11,6 @@ class AppareilManager implements AppareilManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base (tableau) en objet Appareil
-    private function creerAppareil(array $donnees): Appareil {
-        return new Appareil(
-            $donnees['id_appareil'],
-            $donnees['nom_appareil'],
-            $donnees['navigateur'],
-            $donnees['ville_connexion'],
-            new \DateTime($donnees['derniere_activite']),
-            new \DateTime($donnees['date_connexion']),
-            new \DateTime($donnees['date_expiration']),
-            $donnees['jeton_session_hash'],
-            $donnees['id_compte']
-        );
-    }
-
     // Tous les appareils connectés à un compte (pour la page « Mes appareils »)
     public function getAppareilsByCompteId(int $idCompte): array {
         $sql = "SELECT * FROM appareil WHERE id_compte = :id_compte ORDER BY derniere_activite DESC";
@@ -40,7 +25,17 @@ class AppareilManager implements AppareilManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerAppareil($ligne);
+            $resultats[] = new Appareil(
+                $ligne['id_appareil'],
+                $ligne['nom_appareil'],
+                $ligne['navigateur'],
+                $ligne['ville_connexion'],
+                new \DateTime($ligne['derniere_activite']),
+                new \DateTime($ligne['date_connexion']),
+                new \DateTime($ligne['date_expiration']),
+                $ligne['jeton_session_hash'],
+                $ligne['id_compte']
+            );
         }
 
         return $resultats;
@@ -56,7 +51,17 @@ class AppareilManager implements AppareilManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerAppareil($ligne);
+            return new Appareil(
+                $ligne['id_appareil'],
+                $ligne['nom_appareil'],
+                $ligne['navigateur'],
+                $ligne['ville_connexion'],
+                new \DateTime($ligne['derniere_activite']),
+                new \DateTime($ligne['date_connexion']),
+                new \DateTime($ligne['date_expiration']),
+                $ligne['jeton_session_hash'],
+                $ligne['id_compte']
+            );
         }
 
         return null;
@@ -73,7 +78,17 @@ class AppareilManager implements AppareilManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerAppareil($ligne);
+            return new Appareil(
+                $ligne['id_appareil'],
+                $ligne['nom_appareil'],
+                $ligne['navigateur'],
+                $ligne['ville_connexion'],
+                new \DateTime($ligne['derniere_activite']),
+                new \DateTime($ligne['date_connexion']),
+                new \DateTime($ligne['date_expiration']),
+                $ligne['jeton_session_hash'],
+                $ligne['id_compte']
+            );
         }
 
         return null;

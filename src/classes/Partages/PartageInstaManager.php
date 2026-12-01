@@ -11,14 +11,7 @@ class PartageInstaManager implements PartageInstaManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base (tableau) en objet PartageInsta
-    private function creerPartage(array $donnees): PartageInsta {
-        return new PartageInsta(
-            $donnees['id_profil_partageur'],
-            $donnees['id_profil_destinataire'],
-            new \DateTime($donnees['date_partage'])
-        );
-    }
+  
 
     // Les profils qui m'ont partagé leur Instagram
     public function getPartagesRecus(int $idProfil): array {
@@ -34,10 +27,15 @@ class PartageInstaManager implements PartageInstaManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerPartage($ligne);
+            $resultats[] = new PartageInsta(
+                (int) $ligne['id_profil_partageur'],
+                (int) $ligne['id_profil_destinataire'],
+                new \DateTime($ligne['date_partage'])
+            );
         }
 
-        return $resultats;    }
+        return $resultats;
+    }
 
     // Les profils avec qui j'ai partagé mon Instagram
     public function getPartagesEnvoyes(int $idProfil): array {
@@ -53,7 +51,11 @@ class PartageInstaManager implements PartageInstaManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerPartage($ligne);
+            $resultats[] = new PartageInsta(
+                (int) $ligne['id_profil_partageur'],
+                (int) $ligne['id_profil_destinataire'],
+                new \DateTime($ligne['date_partage'])
+            );
         }
 
         return $resultats;}

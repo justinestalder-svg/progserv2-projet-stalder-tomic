@@ -11,27 +11,6 @@ class JetonVerificationManager implements JetonVerificationManagerInterface {
         $this->database = new Database();
     }
 
-    // Transforme une ligne de la base (tableau) en objet JetonVerification
-    // Transforme une ligne de la base (tableau) en objet JetonVerification
-    private function creerJeton(array $donnees): JetonVerification {
-        // date_utilisation est vide (null) tant que le jeton n'a pas été utilisé
-        $dateUtilisation = null;
-        if ($donnees['date_utilisation'] !== null) {
-            $dateUtilisation = new \DateTime($donnees['date_utilisation']);
-        }
-
-        return new JetonVerification(
-            $donnees['id_jeton'],
-            $donnees['type'],
-            $donnees['valeur_hash'],
-            $donnees['email_cible'],
-            new \DateTime($donnees['date_creation']),
-            new \DateTime($donnees['date_expiration']),
-            $dateUtilisation,
-            $donnees['id_compte']
-        );
-    }
-
     public function getJetons(): array {
         $sql = "SELECT * FROM jeton_verification";
 
@@ -44,7 +23,22 @@ class JetonVerificationManager implements JetonVerificationManagerInterface {
 
         // On transforme chaque ligne de la base en objet
         foreach ($lignes as $ligne) {
-            $resultats[] = $this->creerJeton($ligne);
+            // date_utilisation est vide (null) tant que le jeton n'a pas été utilisé
+            $dateUtilisation = null;
+            if ($ligne['date_utilisation'] !== null) {
+                $dateUtilisation = new \DateTime($ligne['date_utilisation']);
+            }
+
+            $resultats[] = new JetonVerification(
+                $ligne['id_jeton'],
+                $ligne['type'],
+                $ligne['valeur_hash'],
+                $ligne['email_cible'],
+                new \DateTime($ligne['date_creation']),
+                new \DateTime($ligne['date_expiration']),
+                $dateUtilisation,
+                $ligne['id_compte']
+            );
         }
 
         return $resultats;
@@ -60,7 +54,22 @@ class JetonVerificationManager implements JetonVerificationManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerJeton($ligne);
+            // date_utilisation est vide (null) tant que le jeton n'a pas été utilisé
+            $dateUtilisation = null;
+            if ($ligne['date_utilisation'] !== null) {
+                $dateUtilisation = new \DateTime($ligne['date_utilisation']);
+            }
+
+            return new JetonVerification(
+                $ligne['id_jeton'],
+                $ligne['type'],
+                $ligne['valeur_hash'],
+                $ligne['email_cible'],
+                new \DateTime($ligne['date_creation']),
+                new \DateTime($ligne['date_expiration']),
+                $dateUtilisation,
+                $ligne['id_compte']
+            );
         }
 
         return null;
@@ -77,7 +86,22 @@ class JetonVerificationManager implements JetonVerificationManagerInterface {
         $ligne = $stmt->fetch();
 
         if ($ligne) {
-            return $this->creerJeton($ligne);
+            // date_utilisation est vide (null) tant que le jeton n'a pas été utilisé
+            $dateUtilisation = null;
+            if ($ligne['date_utilisation'] !== null) {
+                $dateUtilisation = new \DateTime($ligne['date_utilisation']);
+            }
+
+            return new JetonVerification(
+                $ligne['id_jeton'],
+                $ligne['type'],
+                $ligne['valeur_hash'],
+                $ligne['email_cible'],
+                new \DateTime($ligne['date_creation']),
+                new \DateTime($ligne['date_expiration']),
+                $dateUtilisation,
+                $ligne['id_compte']
+            );
         }
 
         return null;
