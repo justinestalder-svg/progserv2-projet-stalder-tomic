@@ -145,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['enregistrer'])) {
 
             $succes = true;
         } catch (InvalidArgumentException $e) {
-            $erreurs['general'] = $e->getMessage();
+            $erreurs['general'] = $textes['erreur_donnees_invalides'];
         }
     }
 }

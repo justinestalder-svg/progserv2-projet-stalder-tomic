@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form method="post">
         <div>
             <label for="identifiant"><?= htmlspecialchars($textes['connexion_identifiant']) ?></label>
-            <input type="text" id="identifiant" name="identifiant" placeholder="toi@mail.com"
+            <input type="text" id="identifiant" name="identifiant" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>"
                 required maxlength="255" autocomplete="username"
                 value="<?= htmlspecialchars($identifiant) ?>">
         </div>

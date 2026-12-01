@@ -109,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         } catch (InvalidArgumentException $e) {
             // Sécurité en plus : la classe Profil revérifie les données
-            $erreurs['general'] = $e->getMessage();
+            $erreurs['general'] = $textes['erreur_donnees_invalides'];
         }
     }
 }
