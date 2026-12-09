@@ -198,4 +198,10 @@ return [
     'admin_role_admin' => 'Administrator',
     'erreur_role_invalide' => 'This role does not exist.',
     'erreur_role_propre_compte' => "You can't change the role of your own account.",
+    'admin_supprimer' => 'Delete',
+    'admin_supprimer_confirmation_debut' => 'Delete the account',
+    'admin_supprimer_confirmation_fin' => '? This action is permanent.',
+    'admin_supprimer_oui' => 'Yes, delete',
+    'admin_supprimer_annuler' => 'Cancel',
+    'erreur_supprimer_propre_compte' => "You can't delete your own account.",
 ];

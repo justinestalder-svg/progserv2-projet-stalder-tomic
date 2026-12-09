@@ -198,4 +198,10 @@ return [
     'admin_role_admin' => 'Administrateur',
     'erreur_role_invalide' => "Ce rôle n'existe pas.",
     'erreur_role_propre_compte' => 'Tu ne peux pas changer le rôle de ton propre compte.',
+    'admin_supprimer' => 'Supprimer',
+    'admin_supprimer_confirmation_debut' => 'Supprimer le compte',
+    'admin_supprimer_confirmation_fin' => ' ? Cette action est définitive.',
+    'admin_supprimer_oui' => 'Oui, supprimer',
+    'admin_supprimer_annuler' => 'Annuler',
+    'erreur_supprimer_propre_compte' => 'Tu ne peux pas supprimer ton propre compte.',
 ];
