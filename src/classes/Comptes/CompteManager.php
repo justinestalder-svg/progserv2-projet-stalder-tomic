@@ -215,9 +215,82 @@ class CompteManager implements CompteManagerInterface {
     }
 
     public function removeCompte(int $id): bool {
-        $sql = "DELETE FROM compte WHERE id_compte = :id";
+        $pdo = $this->database->getPdo();
 
-        $stmt = $this->database->getPdo()->prepare($sql);
+        // Les clés étrangères n'ont pas de ON DELETE CASCADE :
+        // on supprime d'abord les données liées, puis le compte
+
+        // Profil du compte (le compte peut ne pas en avoir)
+        $sql = "SELECT id_profil FROM profil WHERE id_compte = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+        $ligne = $stmt->fetch();
+
+        if ($ligne) {
+            $idProfil = $ligne['id_profil'];
+
+            // Réactions des sessions d'écoute du profil
+            $sql = "DELETE FROM reaction WHERE id_session IN (SELECT id_session FROM session_ecoute WHERE id_profil = :id_profil)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil', $idProfil);
+            $stmt->execute();
+
+            // Sessions d'écoute du profil
+            $sql = "DELETE FROM session_ecoute WHERE id_profil = :id_profil";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil', $idProfil);
+            $stmt->execute();
+
+            // Favoris du profil
+            $sql = "DELETE FROM favori WHERE id_profil = :id_profil";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil', $idProfil);
+            $stmt->execute();
+
+            // Partages Instagram envoyés ou reçus par le profil
+            $sql = "DELETE FROM partage_insta WHERE id_profil_partageur = :id_profil_1 OR id_profil_destinataire = :id_profil_2";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil_1', $idProfil);
+            $stmt->bindValue(':id_profil_2', $idProfil);
+            $stmt->execute();
+
+            // Scores par genre des matchs du profil
+            $sql = "DELETE FROM score_genre WHERE id_match IN (SELECT id_match FROM matchs WHERE id_profil_1 = :id_profil_1 OR id_profil_2 = :id_profil_2)";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil_1', $idProfil);
+            $stmt->bindValue(':id_profil_2', $idProfil);
+            $stmt->execute();
+
+            // Matchs dans lesquels le profil apparaît
+            $sql = "DELETE FROM matchs WHERE id_profil_1 = :id_profil_1 OR id_profil_2 = :id_profil_2";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil_1', $idProfil);
+            $stmt->bindValue(':id_profil_2', $idProfil);
+            $stmt->execute();
+
+            // Le profil lui-même
+            $sql = "DELETE FROM profil WHERE id_profil = :id_profil";
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindValue(':id_profil', $idProfil);
+            $stmt->execute();
+        }
+
+        // Appareils du compte
+        $sql = "DELETE FROM appareil WHERE id_compte = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        // Jetons de vérification du compte
+        $sql = "DELETE FROM jeton_verification WHERE id_compte = :id";
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        // Le compte lui-même
+        $sql = "DELETE FROM compte WHERE id_compte = :id";
+        $stmt = $pdo->prepare($sql);
         $stmt->bindValue(':id', $id);
 
         return $stmt->execute();

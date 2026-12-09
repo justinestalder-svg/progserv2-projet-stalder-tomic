@@ -49,6 +49,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     }
 }
 
+// Suppression d'un compte (après confirmation)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'supprimer') {
+    $idCompte = 0;
+    if (isset($_POST['id_compte'])) {
+        $idCompte = (int) $_POST['id_compte'];
+    }
+
+    if ($idCompte === $_SESSION['id_compte']) {
+        // L'admin ne peut pas supprimer son propre compte
+        $erreur = $textes['erreur_supprimer_propre_compte'];
+    } else {
+        $compteManager->removeCompte($idCompte);
+        header('Location: admin.php');
+        exit();
+    }
+}
+
+// Compte à supprimer, pour afficher la demande de confirmation (null = rien à confirmer)
+$compteASupprimer = null;
+if (isset($_GET['supprimer'])) {
+    $idASupprimer = (int) $_GET['supprimer'];
+    if ($idASupprimer !== $_SESSION['id_compte']) {
+        $compteASupprimer = $compteManager->getCompteById($idASupprimer);
+    }
+}
+
 // Tous les comptes, pour le tableau
 $comptes = $compteManager->getComptes();
 
@@ -70,6 +96,19 @@ $comptes = $compteManager->getComptes();
 
         <?php if ($erreur !== '') { ?>
             <p><?= htmlspecialchars($erreur) ?></p>
+        <?php } ?>
+
+        <?php if ($compteASupprimer !== null) { ?>
+            <p>
+                <?= htmlspecialchars($textes['admin_supprimer_confirmation_debut']) ?>
+                <?= htmlspecialchars($compteASupprimer->getPseudo()) ?><?= htmlspecialchars($textes['admin_supprimer_confirmation_fin']) ?>
+            </p>
+            <form method="post">
+                <input type="hidden" name="action" value="supprimer">
+                <input type="hidden" name="id_compte" value="<?= htmlspecialchars($compteASupprimer->getId()) ?>">
+                <button type="submit"><?= htmlspecialchars($textes['admin_supprimer_oui']) ?></button>
+            </form>
+            <a href="admin.php"><?= htmlspecialchars($textes['admin_supprimer_annuler']) ?></a>
         <?php } ?>
 
         <table>
@@ -105,6 +144,7 @@ $comptes = $compteManager->getComptes();
                                     </select>
                                     <button type="submit"><?= htmlspecialchars($textes['admin_enregistrer']) ?></button>
                                 </form>
+                                <a href="admin.php?supprimer=<?= htmlspecialchars($compte->getId()) ?>"><?= htmlspecialchars($textes['admin_supprimer']) ?></a>
                             <?php } ?>
                         </td>
                     </tr>
