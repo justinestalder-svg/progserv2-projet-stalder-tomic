@@ -9,5 +9,6 @@ interface CompteManagerInterface {
     public function getCompteByPseudo(string $pseudo): ?Compte;
     public function addCompte(Compte $compte): int;
     public function updateCompte(Compte $compte): bool;
+    public function updateRole(int $idCompte, string $role): bool;
     public function removeCompte(int $id): bool;
 }
