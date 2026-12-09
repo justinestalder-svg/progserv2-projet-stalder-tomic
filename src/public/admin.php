@@ -5,6 +5,7 @@ session_start();
 require_once __DIR__ . '/../utils/autoloader.php';
 require_once __DIR__ . '/../utils/langue.php';
 
+use Comptes\Compte;
 use Comptes\CompteManager;
 
 // Page privée : si personne n'est connecté, on renvoie vers la connexion
@@ -20,6 +21,33 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 }
 
 $compteManager = new CompteManager();
+
+// Message d'erreur affiché au-dessus du tableau (vide = pas d'erreur)
+$erreur = '';
+
+// Changement du rôle d'un compte
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'changer_role') {
+    $idCompte = 0;
+    if (isset($_POST['id_compte'])) {
+        $idCompte = (int) $_POST['id_compte'];
+    }
+
+    $role = '';
+    if (isset($_POST['role'])) {
+        $role = $_POST['role'];
+    }
+
+    if (!in_array($role, Compte::ROLES, true)) {
+        $erreur = $textes['erreur_role_invalide'];
+    } elseif ($idCompte === $_SESSION['id_compte']) {
+        // L'admin ne peut pas modifier son propre rôle
+        $erreur = $textes['erreur_role_propre_compte'];
+    } else {
+        $compteManager->updateRole($idCompte, $role);
+        header('Location: admin.php');
+        exit();
+    }
+}
 
 // Tous les comptes, pour le tableau
 $comptes = $compteManager->getComptes();
@@ -40,6 +68,10 @@ $comptes = $compteManager->getComptes();
     <main>
         <h1><?= htmlspecialchars($textes['admin_titre']) ?></h1>
 
+        <?php if ($erreur !== '') { ?>
+            <p><?= htmlspecialchars($erreur) ?></p>
+        <?php } ?>
+
         <table>
             <thead>
                 <tr>
@@ -47,6 +79,7 @@ $comptes = $compteManager->getComptes();
                     <th><?= htmlspecialchars($textes['admin_email']) ?></th>
                     <th><?= htmlspecialchars($textes['admin_role']) ?></th>
                     <th><?= htmlspecialchars($textes['admin_date_inscription']) ?></th>
+                    <th><?= htmlspecialchars($textes['admin_actions']) ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -56,6 +89,24 @@ $comptes = $compteManager->getComptes();
                         <td><?= htmlspecialchars($compte->getEmail()) ?></td>
                         <td><?= htmlspecialchars($compte->getRole()) ?></td>
                         <td><?= htmlspecialchars($compte->getDateInscription()->format('d.m.Y')) ?></td>
+                        <td>
+                            <?php if ($compte->getId() === $_SESSION['id_compte']) { ?>
+                                -
+                            <?php } else { ?>
+                                <form method="post">
+                                    <input type="hidden" name="action" value="changer_role">
+                                    <input type="hidden" name="id_compte" value="<?= htmlspecialchars($compte->getId()) ?>">
+                                    <select name="role">
+                                        <?php foreach (Compte::ROLES as $role) { ?>
+                                            <option value="<?= htmlspecialchars($role) ?>" <?php if ($role === $compte->getRole()) { ?>selected<?php } ?>>
+                                                <?= htmlspecialchars($textes['admin_role_' . $role]) ?>
+                                            </option>
+                                        <?php } ?>
+                                    </select>
+                                    <button type="submit"><?= htmlspecialchars($textes['admin_enregistrer']) ?></button>
+                                </form>
+                            <?php } ?>
+                        </td>
                     </tr>
                 <?php } ?>
             </tbody>

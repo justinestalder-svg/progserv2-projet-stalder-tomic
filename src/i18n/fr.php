@@ -192,4 +192,10 @@ return [
     'admin_email' => 'E-mail',
     'admin_role' => 'Rôle',
     'admin_date_inscription' => "Date d'inscription",
+    'admin_actions' => 'Actions',
+    'admin_enregistrer' => 'Enregistrer',
+    'admin_role_user' => 'Utilisateur',
+    'admin_role_admin' => 'Administrateur',
+    'erreur_role_invalide' => "Ce rôle n'existe pas.",
+    'erreur_role_propre_compte' => 'Tu ne peux pas changer le rôle de ton propre compte.',
 ];

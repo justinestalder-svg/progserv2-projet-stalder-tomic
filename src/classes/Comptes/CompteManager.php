@@ -41,7 +41,7 @@ class CompteManager implements CompteManagerInterface {
                 $ligne['nb_echecs_connexion'],
                 $bloqueJusqua,
                 $ligne['role']
-            
+
             );
             $comptes[] = $compte;
         }
@@ -146,8 +146,8 @@ class CompteManager implements CompteManagerInterface {
             );
         }
 
-        return null;    
-        }
+        return null;
+    }
 
     public function addCompte(Compte $compte): int {
         $sql = "INSERT INTO compte (pseudo, email, mot_de_passe_hash, langue, email_confirme,
@@ -198,8 +198,18 @@ class CompteManager implements CompteManagerInterface {
             $bloqueJusqua = $compte->getBloqueJusqua()->format('Y-m-d H:i:s');
         }
         $stmt->bindValue(':bloque_jusqua', $bloqueJusqua);
-        
+
         $stmt->bindValue(':id', $compte->getId());
+
+        return $stmt->execute();
+    }
+
+    public function updateRole(int $idCompte, string $role): bool {
+        $sql = "UPDATE compte SET role = :role WHERE id_compte = :id";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':role', $role);
+        $stmt->bindValue(':id', $idCompte);
 
         return $stmt->execute();
     }
