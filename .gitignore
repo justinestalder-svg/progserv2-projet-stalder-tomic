@@ -18,3 +18,5 @@ src/config/database.ini
 
 # Photos envoyées par les utilisateurs (données personnelles, pas sur GitHub)
 src/public/uploads/
+
+src/config/mail.ini

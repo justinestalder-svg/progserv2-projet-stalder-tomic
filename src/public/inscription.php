@@ -8,6 +8,9 @@ require_once __DIR__ . '/../utils/langue.php';
 
 use Comptes\Compte;
 use Comptes\CompteManager;
+use Jetons\JetonVerification;
+use Jetons\JetonVerificationManager;
+use Emails\Mailer;
 
 // Valeurs du formulaire (vides au premier affichage) et messages d'erreur par champ
 $pseudo = '';
@@ -71,13 +74,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // addCompte renvoie l'id du nouveau compte
         $idCompte = $compteManager->addCompte($compte);
 
-        // On connecte directement la personne, sans repasser par la connexion
-        $_SESSION['id_compte'] = $idCompte;
-        $_SESSION['pseudo'] = $pseudo;
-        $_SESSION['role'] = $compte->getRole();
+        // 4. Jeton de confirmation de l'adresse mail
+        // Le jeton en clair part seulement dans le mail
+        $jeton = bin2hex(random_bytes(32));
+        // Dans la base, on ne garde JAMAIS le jeton en clair, seulement son hash
+        $jetonHash = hash('sha256', $jeton);
 
-        // On l'envoie sur sa page privée
-        header('Location: index.php');
+        // Le lien est valable 24 heures
+        $dateCreation = new DateTime();
+        $dateExpiration = new DateTime('+24 hours');
+
+        $jetonVerification = new JetonVerification(
+            null,
+            'confirmation_email',
+            $jetonHash,
+            $email,
+            $dateCreation,
+            $dateExpiration,
+            null,
+            $idCompte
+        );
+
+        $jetonManager = new JetonVerificationManager();
+        $jetonManager->addJeton($jetonVerification);
+
+        // 5. Envoi du mail avec le lien de confirmation
+        $mailer = new Mailer();
+        $urlSite = $mailer->getUrlSite();
+        $lien = $urlSite . '/confirmer-email.php?jeton=' . $jeton;
+
+        $sujet = $textes['mail_confirmation_sujet'];
+        $message = $textes['mail_confirmation_message'];
+
+        // Version HTML du mail
+        $messageHtml = htmlspecialchars($message);
+        $lienHtml = htmlspecialchars($lien);
+        $html = '<p>' . $messageHtml . '</p><p><a href="' . $lienHtml . '">' . $lienHtml . '</a></p>';
+
+        // Version texte du mail
+        $texte = $message . "\n\n" . $lien;
+
+        $mailer->envoyer($email, $sujet, $html, $texte);
+
+        // La personne n'est pas connectée : elle doit d'abord confirmer son adresse mail
+        header('Location: verifier-email.php');
         exit();
     }
 }

@@ -204,4 +204,13 @@ return [
     'admin_supprimer_oui' => 'Yes, delete',
     'admin_supprimer_annuler' => 'Cancel',
     'erreur_supprimer_propre_compte' => "You can't delete your own account.",
+    'mail_confirmation_sujet' => 'Confirm your email address | SoundMatch',
+    'mail_confirmation_message' => 'Welcome to SoundMatch! Click the link below to confirm your email address. This link is valid for 24 hours.',
+    'verifier_email_titre' => 'Confirm your email address',
+    'verifier_email_message' => 'We sent you an email. Open it and click the link to confirm your email address. Then you will be able to log in.',
+    'confirmer_email_titre' => 'Email address confirmation',
+    'confirmer_email_succes' => 'Well done, your email address is confirmed!',
+    'confirmer_email_lien_profil' => 'Create my profile',
+    'erreur_lien_invalide' => 'This link is invalid or has expired.',
+    'erreur_email_non_confirme' => 'Please confirm your email address first. We sent you a link when you signed up.',
 ];
