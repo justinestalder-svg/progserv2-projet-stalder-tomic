@@ -42,16 +42,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $compte->setBloqueJusqua(null);
             $compteManager->updateCompte($compte);
 
-           
+            if (!$compte->isEmailConfirme()) {
+                // Adresse mail pas encore confirmée : on ne connecte pas (ce n'est pas un échec)
+                $erreur = $textes['erreur_email_non_confirme'];
+            } else {
+                // On garde la personne connectée dans la session
+                $_SESSION['id_compte'] = $compte->getId();
+                $_SESSION['pseudo'] = $compte->getPseudo();
+                $_SESSION['role'] = $compte->getRole();
 
-            // On garde la personne connectée dans la session
-            $_SESSION['id_compte'] = $compte->getId();
-            $_SESSION['pseudo'] = $compte->getPseudo();
-            $_SESSION['role'] = $compte->getRole();
-
-            // On l'envoie sur sa page privée
-            header('Location: index.php');
-            exit();
+                // On l'envoie sur sa page privée
+                header('Location: index.php');
+                exit();
+            }
         } else {
             // Mauvais mot de passe : on compte l'échec, et on bloque après 5 échecs
             if ($compte !== null) {
