@@ -25,9 +25,12 @@ h3 {
     line-height: 1.1;
 }
 
+/* Liens : couleur accent, soulignés */
 a {
-    color: inherit;
+    color: var(--accent);
+    text-decoration: underline;
 }
+
 /* ===== En-tête ===== */
 header {
     padding: 16px 72px;
@@ -124,7 +127,7 @@ main section {
     background-color: var(--carte);
     border: 1px solid var(--bordure);
     border-radius: 20px;
-    padding: 28px;
+    padding: 32px;
 }
 
 /* Rond avec du texte au centre (Toi, Léa, initiale d'un match) */
@@ -326,6 +329,7 @@ main section {
     display: flex;
     align-items: center;
     gap: 16px;
+    color: var(--texte);
     text-decoration: none;
 }
 
@@ -380,5 +384,205 @@ footer {
 
     .comment {
         padding: 28px;
+    }
+}
+
+/* =====================================================
+   COMPOSANTS COMMUNS (réutilisables sur toutes les pages)
+   ===================================================== */
+
+/* ===== Boutons ===== */
+/* Bouton principal : pilule couleur accent, texte blanc */
+.bouton {
+    display: inline-block;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--accent);
+    color: white;
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 12px 24px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Au survol : un peu plus foncé (brightness < 1 assombrit la couleur) */
+.bouton:hover {
+    filter: brightness(0.9);
+}
+
+/* Bouton secondaire : même forme, fond clair avec un contour */
+.bouton-secondaire {
+    background-color: var(--carte);
+    border: 1px solid var(--bordure);
+    color: var(--texte);
+}
+
+/* Bouton qui prend toute la largeur de la carte */
+.bouton-large {
+    width: 100%;
+}
+
+/* ===== Formulaires ===== */
+/* Un groupe = un label + son champ (+ aide / erreur) */
+.groupe-champ {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: var(--texte);
+    margin-bottom: 6px;
+}
+
+/* Champ de saisie (texte, email, mot de passe, date) */
+.champ {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background-color: var(--carte);
+    color: var(--texte);
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    /* box-sizing : le padding est compté dans les 100 %, le champ ne déborde pas */
+    box-sizing: border-box;
+}
+
+/* Quand on clique dans le champ : bordure couleur accent */
+.champ:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* Case à cocher + son texte sur la même ligne */
+.case-a-cocher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Petit texte d'aide (ex. règles du mot de passe) */
+.aide {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+/* Les règles du mot de passe sur 2 colonnes */
+ul.aide {
+    columns: 2;
+    padding-left: 18px;
+}
+
+/* ===== Messages ===== */
+.message-erreur {
+    margin: 6px 0 0;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.message-succes {
+    color: #3f6b3a;
+    font-size: 14px;
+}
+
+/* ===== Choix de la langue en haut des pages publiques ===== */
+.langues {
+    margin: 0;
+    padding: 16px 24px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--texte-doux);
+}
+
+/* =====================================================
+   PAGES DU GROUPE 1 (inscription, connexion, mails, CGU…)
+   ===================================================== */
+
+/* ===== Inscription et connexion : 2 colonnes ===== */
+/* Grille : texte à gauche (1fr = toute la place libre), carte de 420 px à droite */
+.page-auth {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 64px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+/* Grand titre de la colonne de gauche */
+.grand-titre {
+    margin: 0 0 20px;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.auth-texte .texte-doux {
+    font-size: 18px;
+}
+
+/* Titre dans une carte (formulaire, message) */
+.carte h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
+}
+
+/* Bas de carte : séparé par une fine ligne (« Déjà un compte ? Se connecter ») */
+.bas-carte {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ===== Pages avec une seule carte centrée ===== */
+/* margin auto à gauche et à droite = centré */
+.page-centree {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+/* Version large pour les conditions générales */
+.page-large {
+    max-width: 760px;
+}
+
+/* ===== Conditions générales ===== */
+/* On annule la grande marge des sections de la page d'accueil */
+.section-cgu {
+    margin-bottom: 24px;
+}
+
+.section-cgu h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.section-cgu p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ===== Petits écrans (moins de 800 px) ===== */
+/* Les 2 colonnes de l'inscription / connexion passent l'une sous l'autre */
+@media (max-width: 800px) {
+    .page-auth {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .grand-titre {
+        font-size: 36px;
     }
 }

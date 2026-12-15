@@ -140,66 +140,85 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['inscription_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <p>
+    <p class="langues">
         <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
     </p>
 
-    <h1><?= htmlspecialchars($textes['inscription_titre']) ?></h1>
-
-    <form method="post">
-        <div>
-            <label for="pseudo"><?= htmlspecialchars($textes['inscription_pseudo']) ?></label>
-            <input type="text" id="pseudo" name="pseudo" placeholder="<?= htmlspecialchars($textes['placeholder_pseudo']) ?>"
-                minlength="3" maxlength="20" required
-                value="<?= htmlspecialchars($pseudo) ?>">
-            <?php if (isset($erreurs['pseudo'])) { ?>
-                <p><?= htmlspecialchars($erreurs['pseudo']) ?></p>
-            <?php } ?>
+    <main class="page-auth">
+        <!-- Colonne de gauche : le texte d'accueil -->
+        <div class="auth-texte">
+            <p class="sur-titre"><?= htmlspecialchars($textes['inscription_sur_titre']) ?></p>
+            <p class="grand-titre"><?= htmlspecialchars($textes['inscription_accroche']) ?></p>
+            <p class="texte-doux"><?= htmlspecialchars($textes['inscription_accroche_texte']) ?></p>
         </div>
 
-        <div>
-            <label for="email"><?= htmlspecialchars($textes['inscription_email']) ?></label>
-            <input type="email" id="email" name="email" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>" required
-                value="<?= htmlspecialchars($email) ?>">
-            <?php if (isset($erreurs['email'])) { ?>
-                <p><?= htmlspecialchars($erreurs['email']) ?></p>
-            <?php } ?>
+        <!-- Colonne de droite : le formulaire dans une carte -->
+        <div class="carte carte-formulaire">
+            <h1><?= htmlspecialchars($textes['inscription_titre']) ?></h1>
+
+            <form method="post">
+                <div class="groupe-champ">
+                    <label for="pseudo"><?= htmlspecialchars($textes['inscription_pseudo']) ?></label>
+                    <input type="text" id="pseudo" name="pseudo" placeholder="<?= htmlspecialchars($textes['placeholder_pseudo']) ?>"
+                        minlength="3" maxlength="20" required class="champ"
+                        value="<?= htmlspecialchars($pseudo) ?>">
+                    <?php if (isset($erreurs['pseudo'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['pseudo']) ?></p>
+                    <?php } ?>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="email"><?= htmlspecialchars($textes['inscription_email']) ?></label>
+                    <input type="email" id="email" name="email" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>" required class="champ"
+                        value="<?= htmlspecialchars($email) ?>">
+                    <?php if (isset($erreurs['email'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['email']) ?></p>
+                    <?php } ?>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="mot_de_passe"><?= htmlspecialchars($textes['inscription_mot_de_passe']) ?></label>
+                    <!-- On ne remet jamais le mot de passe dans le champ après une erreur -->
+                    <input type="password" id="mot_de_passe" name="mot_de_passe"
+                        placeholder="<?= htmlspecialchars($textes['inscription_regle_longueur']) ?>" minlength="10" required class="champ">
+                    <ul class="aide">
+                        <li><?= htmlspecialchars($textes['inscription_regle_longueur']) ?></li>
+                        <li><?= htmlspecialchars($textes['inscription_regle_majuscule']) ?></li>
+                        <li><?= htmlspecialchars($textes['inscription_regle_chiffre']) ?></li>
+                        <li><?= htmlspecialchars($textes['inscription_regle_special']) ?></li>
+                    </ul>
+                    <?php if (isset($erreurs['mot_de_passe'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['mot_de_passe']) ?></p>
+                    <?php } ?>
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="cgu" class="case-a-cocher">
+                        <input type="checkbox" id="cgu" name="cgu" required>
+                        <span><?= htmlspecialchars($textes['inscription_cgu_debut']) ?> <a href="cgu.php"><?= htmlspecialchars($textes['inscription_cgu_lien']) ?></a></span>
+                    </label>
+                    <?php if (isset($erreurs['cgu'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['cgu']) ?></p>
+                    <?php } ?>
+                </div>
+
+                <button type="submit" class="bouton bouton-large"><?= htmlspecialchars($textes['inscription_bouton']) ?></button>
+            </form>
+
+            <div class="bas-carte">
+                <span><?= htmlspecialchars($textes['inscription_deja_compte']) ?></span>
+                <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
+            </div>
         </div>
-
-        <div>
-            <label for="mot_de_passe"><?= htmlspecialchars($textes['inscription_mot_de_passe']) ?></label>
-            <!-- On ne remet jamais le mot de passe dans le champ après une erreur -->
-            <input type="password" id="mot_de_passe" name="mot_de_passe"
-                placeholder="<?= htmlspecialchars($textes['inscription_regle_longueur']) ?>" minlength="10" required>
-            <ul>
-                <li><?= htmlspecialchars($textes['inscription_regle_longueur']) ?></li>
-                <li><?= htmlspecialchars($textes['inscription_regle_majuscule']) ?></li>
-                <li><?= htmlspecialchars($textes['inscription_regle_chiffre']) ?></li>
-                <li><?= htmlspecialchars($textes['inscription_regle_special']) ?></li>
-            </ul>
-            <?php if (isset($erreurs['mot_de_passe'])) { ?>
-                <p><?= htmlspecialchars($erreurs['mot_de_passe']) ?></p>
-            <?php } ?>
-        </div>
-
-        <label for="cgu">
-            <input type="checkbox" id="cgu" name="cgu" required>
-            <span><?= htmlspecialchars($textes['inscription_cgu_debut']) ?> <a href="cgu.php"><?= htmlspecialchars($textes['inscription_cgu_lien']) ?></a></span>
-        </label>
-        <?php if (isset($erreurs['cgu'])) { ?>
-            <p><?= htmlspecialchars($erreurs['cgu']) ?></p>
-        <?php } ?>
-
-        <button type="submit"><?= htmlspecialchars($textes['inscription_bouton']) ?></button>
-    </form>
-
-    <div>
-        <span><?= htmlspecialchars($textes['inscription_deja_compte']) ?></span>
-        <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
-    </div>
+    </main>
 </body>
 
 <?php if (!$cookiesAcceptes) { ?>

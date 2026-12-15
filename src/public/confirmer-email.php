@@ -69,18 +69,27 @@ if ($jetonValide) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['confirmer_email_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <h1><?= htmlspecialchars($textes['confirmer_email_titre']) ?></h1>
+    <main class="page-centree">
+        <div class="carte">
+            <h1><?= htmlspecialchars($textes['confirmer_email_titre']) ?></h1>
 
-    <?php if ($confirme) { ?>
-        <p><?= htmlspecialchars($textes['confirmer_email_succes']) ?></p>
-        <a href="creer-profil.php"><?= htmlspecialchars($textes['confirmer_email_lien_profil']) ?></a>
-    <?php } else { ?>
-        <p><?= htmlspecialchars($textes['erreur_lien_invalide']) ?></p>
-        <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
-    <?php } ?>
+            <?php if ($confirme) { ?>
+                <p class="message-succes"><?= htmlspecialchars($textes['confirmer_email_succes']) ?></p>
+                <a href="creer-profil.php" class="bouton bouton-large"><?= htmlspecialchars($textes['confirmer_email_lien_profil']) ?></a>
+            <?php } else { ?>
+                <p class="message-erreur"><?= htmlspecialchars($textes['erreur_lien_invalide']) ?></p>
+                <a href="connexion.php" class="bouton bouton-large"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
+            <?php } ?>
+        </div>
+    </main>
 
     <?php if (!$cookiesAcceptes) { ?>
         <p>

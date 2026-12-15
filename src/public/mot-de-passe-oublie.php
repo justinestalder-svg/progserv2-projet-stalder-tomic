@@ -93,37 +93,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['mdp_oublie_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <p>
+    <p class="langues">
         <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
     </p>
 
-    <h1><?= htmlspecialchars($textes['mdp_oublie_titre']) ?></h1>
+    <main class="page-centree">
+        <div class="carte">
+            <h1><?= htmlspecialchars($textes['mdp_oublie_titre']) ?></h1>
 
-    <?php if ($demandeEnvoyee) { ?>
-        <!-- Même message pour tout le monde -->
-        <p><?= htmlspecialchars($textes['mdp_oublie_message']) ?></p>
-    <?php } else { ?>
-        <p><?= htmlspecialchars($textes['mdp_oublie_intro']) ?></p>
+            <?php if ($demandeEnvoyee) { ?>
+                <!-- Même message pour tout le monde -->
+                <p class="message-succes"><?= htmlspecialchars($textes['mdp_oublie_message']) ?></p>
+            <?php } else { ?>
+                <p class="texte-doux"><?= htmlspecialchars($textes['mdp_oublie_intro']) ?></p>
 
-        <form method="post">
-            <div>
-                <label for="email"><?= htmlspecialchars($textes['inscription_email']) ?></label>
-                <input type="email" id="email" name="email" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>"
-                    required maxlength="255" autocomplete="email"
-                    value="<?= htmlspecialchars($email) ?>">
-                <?php if ($erreur !== null) { ?>
-                    <p><?= htmlspecialchars($erreur) ?></p>
-                <?php } ?>
+                <form method="post">
+                    <div class="groupe-champ">
+                        <label for="email"><?= htmlspecialchars($textes['inscription_email']) ?></label>
+                        <input type="email" id="email" name="email" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>"
+                            required maxlength="255" autocomplete="email" class="champ"
+                            value="<?= htmlspecialchars($email) ?>">
+                        <?php if ($erreur !== null) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreur) ?></p>
+                        <?php } ?>
+                    </div>
+
+                    <button type="submit" class="bouton bouton-large"><?= htmlspecialchars($textes['mdp_oublie_bouton']) ?></button>
+                </form>
+            <?php } ?>
+
+            <div class="bas-carte">
+                <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
             </div>
-
-            <button type="submit"><?= htmlspecialchars($textes['mdp_oublie_bouton']) ?></button>
-        </form>
-    <?php } ?>
-
-    <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
+        </div>
+    </main>
 
     <?php if (!$cookiesAcceptes) { ?>
         <p>

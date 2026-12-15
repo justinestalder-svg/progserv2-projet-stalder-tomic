@@ -24,6 +24,9 @@ return [
     'inscription_bouton' => 'Create my account',
     'inscription_deja_compte' => 'Already have an account?',
     'inscription_lien_connexion' => 'Log in',
+    'inscription_sur_titre' => 'Welcome to SoundMatch',
+    'inscription_accroche' => 'Meet someone who vibes on the same frequency.',
+    'inscription_accroche_texte' => 'Listen to 30-second clips, keep the ones you like, and discover the people whose music taste matches yours.',
     'placeholder_email' => 'you@mail.com',
     'placeholder_pseudo' => 'e.g. lea.vinyl',
 
@@ -42,6 +45,9 @@ return [
     'connexion_bouton' => 'Log in',
     'connexion_pas_de_compte' => "Don't have an account yet?",
     'connexion_lien_inscription' => 'Create an account',
+    'connexion_sur_titre' => 'Good to see you again',
+    'connexion_accroche' => 'Your music is waiting.',
+    'connexion_accroche_texte' => 'Log in to continue your listening sessions and find the people who share your taste.',
 
     // Log-in errors
     'erreur_champs_vides' => 'Enter your email address (or username) and your password.',

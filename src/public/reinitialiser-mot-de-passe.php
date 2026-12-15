@@ -98,53 +98,62 @@ if ($jetonValide && $_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['reinitialiser_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <h1><?= htmlspecialchars($textes['reinitialiser_titre']) ?></h1>
+    <main class="page-centree">
+        <div class="carte">
+            <h1><?= htmlspecialchars($textes['reinitialiser_titre']) ?></h1>
 
-    <?php if ($succes) { ?>
-        <!-- Écran de succès -->
-        <p><?= htmlspecialchars($textes['reinitialiser_succes']) ?></p>
-        <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
-    <?php } elseif (!$jetonValide) { ?>
-        <!-- Lien inconnu, expiré ou déjà utilisé -->
-        <p><?= htmlspecialchars($textes['erreur_lien_invalide']) ?></p>
-        <a href="mot-de-passe-oublie.php"><?= htmlspecialchars($textes['connexion_mdp_oublie']) ?></a>
-    <?php } else { ?>
-        <form method="post">
-            <!-- Le jeton est renvoyé avec le formulaire -->
-            <input type="hidden" name="jeton" value="<?= htmlspecialchars($jeton) ?>">
+            <?php if ($succes) { ?>
+                <!-- Écran de succès -->
+                <p class="message-succes"><?= htmlspecialchars($textes['reinitialiser_succes']) ?></p>
+                <a href="connexion.php" class="bouton bouton-large"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
+            <?php } elseif (!$jetonValide) { ?>
+                <!-- Lien inconnu, expiré ou déjà utilisé -->
+                <p class="message-erreur"><?= htmlspecialchars($textes['erreur_lien_invalide']) ?></p>
+                <a href="mot-de-passe-oublie.php" class="bouton bouton-large"><?= htmlspecialchars($textes['connexion_mdp_oublie']) ?></a>
+            <?php } else { ?>
+                <form method="post">
+                    <!-- Le jeton est renvoyé avec le formulaire -->
+                    <input type="hidden" name="jeton" value="<?= htmlspecialchars($jeton) ?>">
 
-            <!-- Nouveau mot de passe -->
-            <div>
-                <label for="nouveau_mot_de_passe"><?= htmlspecialchars($textes['reinitialiser_nouveau']) ?></label>
-                <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe"
-                    required minlength="10" autocomplete="new-password">
-                <ul>
-                    <li><?= htmlspecialchars($textes['inscription_regle_longueur']) ?></li>
-                    <li><?= htmlspecialchars($textes['inscription_regle_majuscule']) ?></li>
-                    <li><?= htmlspecialchars($textes['inscription_regle_chiffre']) ?></li>
-                    <li><?= htmlspecialchars($textes['inscription_regle_special']) ?></li>
-                </ul>
-                <?php if (isset($erreurs['nouveau'])) { ?>
-                    <p><?= htmlspecialchars($erreurs['nouveau']) ?></p>
-                <?php } ?>
-            </div>
+                    <!-- Nouveau mot de passe -->
+                    <div class="groupe-champ">
+                        <label for="nouveau_mot_de_passe"><?= htmlspecialchars($textes['reinitialiser_nouveau']) ?></label>
+                        <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe"
+                            required minlength="10" autocomplete="new-password" class="champ">
+                        <ul class="aide">
+                            <li><?= htmlspecialchars($textes['inscription_regle_longueur']) ?></li>
+                            <li><?= htmlspecialchars($textes['inscription_regle_majuscule']) ?></li>
+                            <li><?= htmlspecialchars($textes['inscription_regle_chiffre']) ?></li>
+                            <li><?= htmlspecialchars($textes['inscription_regle_special']) ?></li>
+                        </ul>
+                        <?php if (isset($erreurs['nouveau'])) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreurs['nouveau']) ?></p>
+                        <?php } ?>
+                    </div>
 
-            <!-- Confirmation -->
-            <div>
-                <label for="confirmation"><?= htmlspecialchars($textes['reinitialiser_confirmation']) ?></label>
-                <input type="password" id="confirmation" name="confirmation"
-                    required minlength="10" autocomplete="new-password">
-                <?php if (isset($erreurs['confirmation'])) { ?>
-                    <p><?= htmlspecialchars($erreurs['confirmation']) ?></p>
-                <?php } ?>
-            </div>
+                    <!-- Confirmation -->
+                    <div class="groupe-champ">
+                        <label for="confirmation"><?= htmlspecialchars($textes['reinitialiser_confirmation']) ?></label>
+                        <input type="password" id="confirmation" name="confirmation"
+                            required minlength="10" autocomplete="new-password" class="champ">
+                        <?php if (isset($erreurs['confirmation'])) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreurs['confirmation']) ?></p>
+                        <?php } ?>
+                    </div>
 
-            <button type="submit"><?= htmlspecialchars($textes['mdp_bouton']) ?></button>
-        </form>
-    <?php } ?>
+                    <button type="submit" class="bouton bouton-large"><?= htmlspecialchars($textes['mdp_bouton']) ?></button>
+                </form>
+            <?php } ?>
+        </div>
+    </main>
 
     <?php if (!$cookiesAcceptes) { ?>
         <p>

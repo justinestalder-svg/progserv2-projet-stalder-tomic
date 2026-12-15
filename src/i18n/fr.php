@@ -24,6 +24,9 @@ return [
     'inscription_bouton' => 'Créer mon compte',
     'inscription_deja_compte' => 'Déjà un compte ?',
     'inscription_lien_connexion' => 'Se connecter',
+    'inscription_sur_titre' => 'Bienvenue sur SoundMatch',
+    'inscription_accroche' => "Rencontre quelqu'un qui vibre sur la même fréquence.",
+    'inscription_accroche_texte' => "Écoute des extraits de 30 secondes, garde ceux que tu aimes, et découvre les personnes dont les goûts musicaux collent aux tiens.",
     'placeholder_email' => 'toi@mail.com',
     'placeholder_pseudo' => 'ex. lea.vinyl',
 
@@ -42,6 +45,9 @@ return [
     'connexion_bouton' => 'Se connecter',
     'connexion_pas_de_compte' => 'Pas encore de compte ?',
     'connexion_lien_inscription' => 'Créer un compte',
+    'connexion_sur_titre' => 'Content de te revoir',
+    'connexion_accroche' => 'Ta musique t’attend.',
+    'connexion_accroche_texte' => 'Reconnecte-toi pour continuer tes sessions d’écoute et retrouver les personnes qui partagent tes goûts.',
 
     // Erreurs de la connexion
     'erreur_champs_vides' => 'Remplis ton adresse mail (ou ton pseudo) et ton mot de passe.',
