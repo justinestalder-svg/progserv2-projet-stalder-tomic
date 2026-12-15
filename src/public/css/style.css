@@ -426,6 +426,14 @@ footer {
     width: 100%;
 }
 
+/* Bouton désactivé (attribut disabled) : grisé, pas de survol */
+.bouton:disabled {
+    background-color: var(--bordure);
+    color: var(--texte-doux);
+    cursor: not-allowed;
+    filter: none;
+}
+
 /* ===== Formulaires ===== */
 /* Un groupe = un label + son champ (+ aide / erreur) */
 .groupe-champ {
@@ -663,5 +671,188 @@ ul.aide {
 
     .grand-titre {
         font-size: 36px;
+    }
+}
+
+/* =====================================================
+   CRÉATION DU PROFIL (creer-profil.php)
+   ===================================================== */
+
+/* Petit texte à droite de la barre du haut */
+.barre-info {
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+/* Contenu centré, étroit, avec une grande marge en haut */
+.page-profil {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+.page-profil h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+}
+
+/* Une question = ligne du haut + barre de progression + carte */
+.question {
+    margin-top: 48px;
+}
+
+/* « Question 1 · Genre » à gauche, « 1 / 4 » à droite */
+.question-haut {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--texte-doux);
+    margin-bottom: 8px;
+}
+
+/* ===== Barre de progression ===== */
+/* Le fond gris clair… */
+.progression {
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--bordure);
+    margin-bottom: 16px;
+}
+
+/* …et la partie remplie (sa largeur est calculée en PHP dans style="width: …%") */
+.progression-remplie {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--accent);
+}
+
+/* ===== Carte d'une question ===== */
+.carte-question {
+    padding: 40px;
+}
+
+/* On enlève le cadre par défaut du fieldset (la carte fait déjà le cadre) */
+.carte-question fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Titre de la question (legend, label ou paragraphe selon la question) */
+.titre-question {
+    display: block;
+    margin: 0 0 24px;
+    padding: 0;
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--texte);
+}
+
+/* ===== Choix (Femme / Homme / Autre) ===== */
+/* Chaque choix est une grande option sur toute la largeur */
+.option {
+    display: block;
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background-color: var(--carte);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* On cache le rond du bouton radio (il reste utilisable au clavier) */
+.option input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Option survolée */
+.option:hover {
+    border-color: var(--accent);
+}
+
+/* Option choisie : :has(input:checked) = « le label qui contient un radio coché » */
+.option:has(input:checked) {
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+/* Au clavier (touche Tab), on voit sur quelle option on est */
+.option:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ===== Photo ===== */
+/* Le cercle et le bouton côte à côte */
+.photo-ligne {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Cercle de 140 px en pointillés, avec l'icône au centre */
+.photo-cercle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+    border: 2px dashed var(--bordure);
+    border-radius: 50%;
+    font-size: 36px;
+}
+
+/* Le vrai champ fichier : on cache son bouton gris, on garde le nom du fichier */
+.champ-fichier {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+.champ-fichier::file-selector-button {
+    display: none;
+}
+
+/* ===== Instagram : le @ devant le champ ===== */
+.champ-instagram {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+/* ===== Bas de la dernière carte : aide à gauche, bouton à droite ===== */
+.bas-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.bas-question .aide {
+    margin: 0;
+}
+
+/* Petits écrans : la photo et le bouton l'un sous l'autre */
+@media (max-width: 800px) {
+    .carte-question {
+        padding: 24px;
+    }
+
+    .photo-ligne,
+    .bas-question {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .barre-info {
+        display: none;
     }
 }
