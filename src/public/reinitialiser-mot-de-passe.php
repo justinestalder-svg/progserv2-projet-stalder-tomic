@@ -106,6 +106,9 @@ if ($jetonValide && $_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
+    <!-- Barre du haut : logo + langue -->
+    <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
+
     <main class="page-centree">
         <div class="carte">
             <h1><?= htmlspecialchars($textes['reinitialiser_titre']) ?></h1>

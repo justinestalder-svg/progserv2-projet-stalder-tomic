@@ -92,9 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <p class="langues">
-        <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
-    </p>
+    <!-- Barre du haut : logo + langue -->
+    <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
 
     <main class="page-auth">
         <!-- Colonne de gauche : le texte d'accueil -->
@@ -131,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit" class="bouton bouton-large"><?= htmlspecialchars($textes['connexion_bouton']) ?></button>
             </form>
 
-            <div class="bas-carte">
+            <div class="bas-carte bas-carte-deux">
                 <span><?= htmlspecialchars($textes['connexion_pas_de_compte']) ?></span>
                 <a href="inscription.php"><?= htmlspecialchars($textes['connexion_lien_inscription']) ?></a>
             </div>

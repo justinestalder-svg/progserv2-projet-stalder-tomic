@@ -22,9 +22,8 @@ require_once __DIR__ . '/../utils/langue.php';
 </head>
 
 <body>
-    <p class="langues">
-        <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
-    </p>
+    <!-- Barre du haut : logo + langue -->
+    <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
 
     <main class="page-centree">
         <div class="carte">

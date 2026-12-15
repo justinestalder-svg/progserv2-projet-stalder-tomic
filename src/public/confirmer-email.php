@@ -77,6 +77,9 @@ if ($jetonValide) {
 </head>
 
 <body>
+    <!-- Barre du haut : logo + langue -->
+    <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
+
     <main class="page-centree">
         <div class="carte">
             <h1><?= htmlspecialchars($textes['confirmer_email_titre']) ?></h1>

@@ -32,10 +32,8 @@ $sections = [1, 2, 3, 4, 5, 6, 7, 8];
         <!-- Menu des pages connectées -->
         <?php require __DIR__ . '/../includes/entete.php'; ?>
     <?php } else { ?>
-        <!-- Visiteur : choix de la langue -->
-        <p class="langues">
-            <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
-        </p>
+        <!-- Visiteur : logo + choix de la langue -->
+        <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
     <?php } ?>
 
     <main class="page-centree page-large">

@@ -24,7 +24,13 @@ http_response_code(403);
 </head>
 
 <body>
-    <?php require __DIR__ . '/../includes/entete.php'; ?>
+    <?php if (isset($_SESSION['id_compte'])) { ?>
+        <!-- Menu des pages connectées -->
+        <?php require __DIR__ . '/../includes/entete.php'; ?>
+    <?php } else { ?>
+        <!-- Visiteur : logo + choix de la langue -->
+        <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
+    <?php } ?>
 
     <main class="page-centree">
         <div class="carte">

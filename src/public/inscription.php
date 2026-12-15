@@ -148,9 +148,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 
 <body>
-    <p class="langues">
-        <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
-    </p>
+    <!-- Barre du haut : logo + langue -->
+    <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
 
     <main class="page-auth">
         <!-- Colonne de gauche : le texte d'accueil -->
@@ -158,6 +157,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p class="sur-titre"><?= htmlspecialchars($textes['inscription_sur_titre']) ?></p>
             <p class="grand-titre"><?= htmlspecialchars($textes['inscription_accroche']) ?></p>
             <p class="texte-doux"><?= htmlspecialchars($textes['inscription_accroche_texte']) ?></p>
+
+            <!-- Décoration : 9 petites barres, comme un égaliseur de musique -->
+            <div class="barres-deco" aria-hidden="true">
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+                <div class="barre"></div>
+            </div>
         </div>
 
         <!-- Colonne de droite : le formulaire dans une carte -->
@@ -213,7 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit" class="bouton bouton-large"><?= htmlspecialchars($textes['inscription_bouton']) ?></button>
             </form>
 
-            <div class="bas-carte">
+            <div class="bas-carte bas-carte-deux">
                 <span><?= htmlspecialchars($textes['inscription_deja_compte']) ?></span>
                 <a href="connexion.php"><?= htmlspecialchars($textes['inscription_lien_connexion']) ?></a>
             </div>
