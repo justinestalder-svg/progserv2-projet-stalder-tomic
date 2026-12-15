@@ -84,6 +84,11 @@ return [
     'concept_match_texte' => 'Discover the people who share your taste.',
     'comment_texte' => "For each genre, we compare what you both like and don't like. The compatibility is the average of the 4 genres: the higher it is, the more alike your tastes are.",
     'comment_exemple' => 'Example: You and Léa, 86% compatible.',
+    'accueil_sur_titre' => 'Dating through music',
+    'concept_titre' => "Three steps, that's all.",
+    'comment_exemple_titre' => 'Example',
+    'comment_toi' => 'You',
+    'comment_lea' => 'Léa',
 
     // Profile creation (first launch)
     'creer_profil_titre' => 'Create your profile',

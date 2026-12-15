@@ -8,7 +8,7 @@
 ?>
 <header>
     <nav>
-        <a href="index.php">SoundMatch</a>
+        <a href="index.php" class="logo">SoundMatch</a>
         <a href="index.php#concept"><?= htmlspecialchars($textes['menu_concept']) ?></a>
         <a href="index.php#comment"><?= htmlspecialchars($textes['menu_comment']) ?></a>
         <a href="matchs.php"><?= htmlspecialchars($textes['menu_matchs']) ?></a>
@@ -18,6 +18,6 @@
         <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin') { ?>
             <a href="admin.php"><?= htmlspecialchars($textes['menu_admin']) ?></a>
         <?php } ?>
-        <a href="deconnexion.php"><?= htmlspecialchars($textes['menu_deconnexion']) ?></a>
+        <a href="deconnexion.php" class="bouton-contour"><?= htmlspecialchars($textes['menu_deconnexion']) ?></a>
     </nav>
 </header>
