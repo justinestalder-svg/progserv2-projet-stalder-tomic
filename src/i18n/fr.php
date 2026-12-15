@@ -84,6 +84,11 @@ return [
     'concept_match_texte' => 'Découvre les personnes qui ont les mêmes goûts que toi.',
     'comment_texte' => "Pour chaque genre, on compare ce que vous aimez et ce que vous n'aimez pas. La compatibilité est la moyenne des 4 genres : plus elle est haute, plus vos goûts se ressemblent.",
     'comment_exemple' => 'Exemple : Toi et Léa, 86 % de compatibilité.',
+    'accueil_sur_titre' => 'Rencontres en musique',
+    'concept_titre' => "Trois étapes, c'est tout.",
+    'comment_exemple_titre' => 'Exemple',
+    'comment_toi' => 'Toi',
+    'comment_lea' => 'Léa',
 
     // Création du profil (premier lancement)
     'creer_profil_titre' => 'Crée ton profil',
