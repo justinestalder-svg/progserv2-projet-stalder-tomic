@@ -99,25 +99,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $jetonManager->addJeton($jetonVerification);
 
         // 5. Envoi du mail avec le lien de confirmation
-        $mailer = new Mailer();
-        $urlSite = $mailer->getUrlSite();
-        $lien = $urlSite . '/confirmer-email.php?jeton=' . $jeton;
+        // Le compte existe déjà : si le mail ne part pas (ex. mail.ini illisible),
+        // on n'affiche pas d'erreur PHP, on prévient simplement la personne.
+        try {
+            $mailer = new Mailer();
+            $urlSite = $mailer->getUrlSite();
+            $lien = $urlSite . '/confirmer-email.php?jeton=' . $jeton;
 
-        $sujet = $textes['mail_confirmation_sujet'];
-        $message = $textes['mail_confirmation_message'];
+            $sujet = $textes['mail_confirmation_sujet'];
+            $message = $textes['mail_confirmation_message'];
 
-        // Version HTML du mail
-        $messageHtml = htmlspecialchars($message);
-        $lienHtml = htmlspecialchars($lien);
-        $html = '<p>' . $messageHtml . '</p><p><a href="' . $lienHtml . '">' . $lienHtml . '</a></p>';
+            // Version HTML du mail
+            $messageHtml = htmlspecialchars($message);
+            $lienHtml = htmlspecialchars($lien);
+            $html = '<p>' . $messageHtml . '</p><p><a href="' . $lienHtml . '">' . $lienHtml . '</a></p>';
 
-        // Version texte du mail
-        $texte = $message . "\n\n" . $lien;
+            // Version texte du mail
+            $texte = $message . "\n\n" . $lien;
 
-        $mailer->envoyer($email, $sujet, $html, $texte);
+            $mailEnvoye = $mailer->envoyer($email, $sujet, $html, $texte);
+        } catch (\Exception $e) {
+            $mailEnvoye = false;
+        }
 
         // La personne n'est pas connectée : elle doit d'abord confirmer son adresse mail
-        header('Location: verifier-email.php');
+        if ($mailEnvoye) {
+            header('Location: verifier-email.php');
+        } else {
+            header('Location: verifier-email.php?erreur=mail');
+        }
         exit();
     }
 }

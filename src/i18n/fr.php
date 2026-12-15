@@ -213,6 +213,7 @@ return [
     'mail_confirmation_message' => "Bienvenue sur SoundMatch ! Clique sur le lien ci-dessous pour confirmer ton adresse mail. Ce lien est valable 24 heures.",
     'verifier_email_titre' => 'Confirme ton adresse mail',
     'verifier_email_message' => "On t'a envoyé un mail. Ouvre-le et clique sur le lien pour confirmer ton adresse mail. Ensuite, tu pourras te connecter.",
+    'erreur_envoi_mail' => "Le mail n'a pas pu être envoyé. Contacte-nous ou réessaie plus tard.",
     'confirmer_email_titre' => 'Confirmation de ton adresse mail',
     'confirmer_email_succes' => 'Bravo, ton adresse mail est confirmée !',
     'confirmer_email_lien_profil' => 'Créer mon profil',
