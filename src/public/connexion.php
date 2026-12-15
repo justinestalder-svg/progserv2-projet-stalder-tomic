@@ -110,6 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- On ne remet jamais le mot de passe dans le champ après une erreur -->
             <input type="password" id="mot_de_passe" name="mot_de_passe"
                 required autocomplete="current-password">
+            <a href="mot-de-passe-oublie.php"><?= htmlspecialchars($textes['connexion_mdp_oublie']) ?></a>
         </div>
 
         <button type="submit"><?= htmlspecialchars($textes['connexion_bouton']) ?></button>
