@@ -146,6 +146,12 @@ return [
     'reglages_appareils' => 'Gérer mes appareils',
     'reglages_supprimer_texte' => 'Attention : la suppression de ton compte est définitive.',
 
+    // Supprimer mon compte
+    'supprimer_texte' => 'Ton profil, tes matchs et tes favoris seront définitivement supprimés. Cette action est irréversible.',
+    'supprimer_mot_de_passe' => 'Ton mot de passe, pour confirmer',
+    'supprimer_bouton' => 'Supprimer définitivement',
+    'erreur_supprimer_mdp' => 'Mot de passe incorrect.',
+
     // Modifier le mot de passe
     'mdp_titre' => 'Modifier le mot de passe',
     'mdp_retour' => '← Retour aux réglages',

@@ -146,6 +146,12 @@ return [
     'reglages_appareils' => 'Manage my devices',
     'reglages_supprimer_texte' => 'Warning: deleting your account is permanent.',
 
+    // Delete my account
+    'supprimer_texte' => 'Your profile, your matches and your favourites will be permanently deleted. This action cannot be undone.',
+    'supprimer_mot_de_passe' => 'Your password, to confirm',
+    'supprimer_bouton' => 'Delete permanently',
+    'erreur_supprimer_mdp' => 'Incorrect password.',
+
     // Change the password
     'mdp_titre' => 'Change the password',
     'mdp_retour' => '← Back to settings',
