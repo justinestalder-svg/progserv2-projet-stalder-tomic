@@ -1120,7 +1120,8 @@ ul.aide {
 	margin: 0;
 }
 
-/* Section « Supprimer mon compte » : titre en couleur accent */
+/* Section et page « Supprimer mon compte » : titre en couleur accent */
+.carte-danger h1,
 .carte-danger h2 {
 	color: var(--accent);
 }
