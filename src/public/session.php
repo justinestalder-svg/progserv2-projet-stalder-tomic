@@ -182,73 +182,113 @@ if (!isset($_GET['fin'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['session_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <?php require __DIR__ . '/../includes/entete.php'; ?>
 
-    <main>
+    <main class="page-session">
         <?php if (isset($_GET['fin'])) { ?>
             <!-- Écran de fin -->
-            <h1><?= htmlspecialchars($textes['session_terminee']) ?></h1>
-            <p><?= htmlspecialchars($textes['session_resultat_debut']) ?><?= htmlspecialchars($nbAimes) ?><?= htmlspecialchars($textes['session_resultat_fin']) ?><?= htmlspecialchars($nbExtraitsSession) ?>.</p>
-            <a href="session.php"><?= htmlspecialchars($textes['session_nouvelle']) ?></a>
-            <a href="matchs.php"><?= htmlspecialchars($textes['session_voir_matchs']) ?></a>
+            <div class="carte">
+                <h1><?= htmlspecialchars($textes['session_terminee']) ?></h1>
+                <p class="texte-doux"><?= htmlspecialchars($textes['session_resultat_debut']) ?> <?= htmlspecialchars($nbAimes) ?> <?= htmlspecialchars($textes['session_resultat_fin']) ?> <?= htmlspecialchars($nbExtraitsSession) ?>.</p>
+                <div class="boutons">
+                    <a href="session.php" class="bouton"><?= htmlspecialchars($textes['session_nouvelle']) ?></a>
+                    <a href="matchs.php" class="bouton bouton-secondaire"><?= htmlspecialchars($textes['session_voir_matchs']) ?></a>
+                </div>
+            </div>
 
         <?php } else if ($serie === null) { ?>
             <!-- Pas encore de musiques dans la base -->
-            <h1><?= htmlspecialchars($textes['session_titre']) ?></h1>
-            <p><?= htmlspecialchars($textes['session_aucune_serie']) ?></p>
+            <div class="carte">
+                <h1><?= htmlspecialchars($textes['session_titre']) ?></h1>
+                <p class="texte-doux"><?= htmlspecialchars($textes['session_aucune_serie']) ?></p>
+            </div>
 
         <?php } else if (isset($_GET['quitter'])) { ?>
             <!-- Fenêtre « Quitter la session » -->
-            <h1><?= htmlspecialchars($textes['session_quitter_titre']) ?></h1>
-            <p><?= htmlspecialchars($textes['session_quitter_texte']) ?></p>
-            <form method="post">
-                <button type="submit" name="action" value="quitter"><?= htmlspecialchars($textes['session_quitter_bouton']) ?></button>
-            </form>
-            <a href="session.php"><?= htmlspecialchars($textes['session_continuer']) ?></a>
+            <div class="carte">
+                <h1><?= htmlspecialchars($textes['session_quitter_titre']) ?></h1>
+                <p class="texte-doux"><?= htmlspecialchars($textes['session_quitter_texte']) ?></p>
+                <form method="post">
+                    <button type="submit" name="action" value="quitter" class="bouton bouton-large"><?= htmlspecialchars($textes['session_quitter_bouton']) ?></button>
+                </form>
+                <div class="bas-carte">
+                    <a href="session.php"><?= htmlspecialchars($textes['session_continuer']) ?></a>
+                </div>
+            </div>
 
         <?php } else { ?>
             <!-- La session en cours -->
-            <h1><?= htmlspecialchars($textes['session_titre']) ?></h1>
-            <a href="session.php?quitter=1">✕<?= htmlspecialchars($textes['session_quitter_lien']) ?></a>
+            <!-- En haut : « Ta session / Extrait 8 / 20 » à gauche, compteurs à droite -->
+            <div class="session-haut">
+                <div>
+                    <h1 class="sur-titre"><?= htmlspecialchars($textes['session_titre']) ?></h1>
+                    <p class="titre-extrait">
+                        <?= htmlspecialchars($textes['session_extrait']) ?> <?= htmlspecialchars($position + 1) ?>
+                        <span class="texte-doux">/ <?= htmlspecialchars(count($extraits)) ?></span>
+                    </p>
+                </div>
+                <div class="session-droite">
+                    <a href="session.php?quitter=1" class="aide">✕ <?= htmlspecialchars($textes['session_quitter_lien']) ?></a>
+                    <p class="pastilles">
+                        <span class="pastille pastille-aime">✓ <?= htmlspecialchars($nbAimes) ?> <?= htmlspecialchars($textes['session_aimes']) ?></span>
+                        <span class="pastille pastille-ignore">✕ <?= htmlspecialchars($nbIgnores) ?> <?= htmlspecialchars($textes['session_ignores']) ?></span>
+                    </p>
+                </div>
+            </div>
 
-            <p><?= htmlspecialchars($textes['session_extrait']) ?><?= htmlspecialchars($position + 1) ?> /<?= htmlspecialchars(count($extraits)) ?></p>
-            <p>✓<?= htmlspecialchars($nbAimes) ?><?= htmlspecialchars($textes['session_aimes']) ?> · ✕<?= htmlspecialchars($nbIgnores) ?><?= htmlspecialchars($textes['session_ignores']) ?></p>
-
-            <!-- Barre de progression : un symbole par extrait -->
-            <p>
+            <!-- Barre de progression : un petit trait par extrait -->
+            <!-- (● = en cours, · = à venir, ✓ ou ✕ = déjà fait) -->
+            <div class="traits-progression" aria-hidden="true">
                 <?php foreach ($barre as $symbole) { ?>
-                    <?= htmlspecialchars($symbole) ?>
+                    <?php if ($symbole === '●') { ?>
+                        <div class="trait trait-actuel"></div>
+                    <?php } else if ($symbole === '·') { ?>
+                        <div class="trait"></div>
+                    <?php } else { ?>
+                        <div class="trait trait-fait"></div>
+                    <?php } ?>
                 <?php } ?>
-            </p>
+            </div>
 
-            <!-- Carte de l'extrait -->
-            <section>
-                <div style="width: 120px; height: 120px; background-color: <?= htmlspecialchars($couleurPochette) ?>;"></div>
-                <h2><?= htmlspecialchars($extraitEnCours->getTitre()) ?></h2>
-                <p><?= htmlspecialchars($extraitEnCours->getArtiste()) ?> · <?= htmlspecialchars($genre->getLibelle()) ?></p>
+            <!-- Carte de l'extrait (avec les boutons J'ignore / J'aime) -->
+            <div class="carte carte-extrait">
+                <section>
+                    <!-- La couleur vient de la base : c'est pour ça qu'elle reste dans style="" -->
+                    <div class="pochette-extrait" style="background-color: <?= htmlspecialchars($couleurPochette) ?>;"></div>
+                    <h2><?= htmlspecialchars($extraitEnCours->getTitre()) ?></h2>
+                    <p class="extrait-infos">
+                        <?= htmlspecialchars($extraitEnCours->getArtiste()) ?> ·
+                        <span class="extrait-genre"><?= htmlspecialchars($genre->getLibelle()) ?></span>
+                    </p>
 
-                <!-- Lecteur audio : démarre tout seul (autoplay) et recommence à la fin (loop) -->
-                <audio src="<?= htmlspecialchars($extraitEnCours->getUrlAudio()) ?>" controls autoplay loop></audio>
+                    <!-- Lecteur audio : démarre tout seul (autoplay) et recommence à la fin (loop) -->
+                    <audio src="<?= htmlspecialchars($extraitEnCours->getUrlAudio()) ?>" controls autoplay loop class="lecteur"></audio>
 
-                <form method="post">
-                    <button type="submit" name="action" value="favori">
-                        <?php if ($estFavori) { ?>★<?= htmlspecialchars($textes['session_retirer_favori']) ?><?php } else { ?>☆<?= htmlspecialchars($textes['session_ajouter_favori']) ?><?php } ?>
-                    </button>
+                    <form method="post">
+                        <button type="submit" name="action" value="favori" class="bouton bouton-secondaire bouton-petit">
+                            <?php if ($estFavori) { ?>★ <?= htmlspecialchars($textes['session_retirer_favori']) ?><?php } else { ?>☆ <?= htmlspecialchars($textes['session_ajouter_favori']) ?><?php } ?>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- J'ignore / J'aime : 2 gros boutons côte à côte -->
+                <form method="post" class="choix-session">
+                    <button type="submit" name="action" value="ignore" class="bouton bouton-secondaire bouton-gros">✕ <?= htmlspecialchars($textes['session_ignore']) ?></button>
+                    <button type="submit" name="action" value="aime" class="bouton bouton-gros">✓ <?= htmlspecialchars($textes['session_aime']) ?></button>
                 </form>
-            </section>
-
-            <!-- J'ignore / J'aime -->
-            <form method="post">
-                <button type="submit" name="action" value="ignore">✕<?= htmlspecialchars($textes['session_ignore']) ?></button>
-                <button type="submit" name="action" value="aime">✓<?= htmlspecialchars($textes['session_aime']) ?></button>
-            </form>
+            </div>
 
             <?php if ($position > 0) { ?>
-                <form method="post">
-                    <button type="submit" name="action" value="precedent"><?= htmlspecialchars($textes['session_precedent']) ?></button>
+                <form method="post" class="session-precedent">
+                    <button type="submit" name="action" value="precedent" class="bouton bouton-secondaire bouton-petit"><?= htmlspecialchars($textes['session_precedent']) ?></button>
                 </form>
             <?php } ?>
         <?php } ?>

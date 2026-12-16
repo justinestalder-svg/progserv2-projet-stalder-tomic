@@ -200,6 +200,7 @@ return [
     'matchs_partager' => '+ Share mine',
     'matchs_partage_ok' => 'Shared ✓',
     'matchs_details' => 'Compatibility and date ideas →',
+    'matchs_intro' => 'The people whose music taste is closest to yours, from the most to the least compatible. You choose who you share your Instagram with.',
 
     // Access denied (403)
     'acces_refuse_titre' => 'Access denied',

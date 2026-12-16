@@ -200,6 +200,7 @@ return [
     'matchs_partager' => '+ Partager le mien',
     'matchs_partage_ok' => 'Partagé ✓',
     'matchs_details' => 'Compatibilité et idées de date →',
+    'matchs_intro' => "Les personnes qui ont les goûts musicaux les plus proches des tiens, de la plus compatible à la moins compatible. C'est toi qui choisis avec qui tu partages ton Instagram.",
 
     // Accès refusé (403)
     'acces_refuse_titre' => 'Accès refusé',

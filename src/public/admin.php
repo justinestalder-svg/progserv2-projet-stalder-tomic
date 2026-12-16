@@ -86,71 +86,82 @@ $comptes = $compteManager->getComptes();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['admin_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <?php require __DIR__ . '/../includes/entete.php'; ?>
 
-    <main>
+    <main class="page-admin">
         <h1><?= htmlspecialchars($textes['admin_titre']) ?></h1>
 
         <?php if ($erreur !== '') { ?>
-            <p><?= htmlspecialchars($erreur) ?></p>
+            <p class="message-erreur"><?= htmlspecialchars($erreur) ?></p>
         <?php } ?>
 
         <?php if ($compteASupprimer !== null) { ?>
-            <p>
-                <?= htmlspecialchars($textes['admin_supprimer_confirmation_debut']) ?>
-                <?= htmlspecialchars($compteASupprimer->getPseudo()) ?><?= htmlspecialchars($textes['admin_supprimer_confirmation_fin']) ?>
-            </p>
-            <form method="post">
-                <input type="hidden" name="action" value="supprimer">
-                <input type="hidden" name="id_compte" value="<?= htmlspecialchars($compteASupprimer->getId()) ?>">
-                <button type="submit"><?= htmlspecialchars($textes['admin_supprimer_oui']) ?></button>
-            </form>
-            <a href="admin.php"><?= htmlspecialchars($textes['admin_supprimer_annuler']) ?></a>
+            <!-- Demande de confirmation avant de supprimer -->
+            <div class="carte carte-confirmation">
+                <p>
+                    <?= htmlspecialchars($textes['admin_supprimer_confirmation_debut']) ?>
+                    <?= htmlspecialchars($compteASupprimer->getPseudo()) ?><?= htmlspecialchars($textes['admin_supprimer_confirmation_fin']) ?>
+                </p>
+                <form method="post">
+                    <input type="hidden" name="action" value="supprimer">
+                    <input type="hidden" name="id_compte" value="<?= htmlspecialchars($compteASupprimer->getId()) ?>">
+                    <button type="submit" class="bouton"><?= htmlspecialchars($textes['admin_supprimer_oui']) ?></button>
+                </form>
+                <a href="admin.php" class="bouton bouton-secondaire"><?= htmlspecialchars($textes['admin_supprimer_annuler']) ?></a>
+            </div>
         <?php } ?>
 
-        <table>
-            <thead>
-                <tr>
-                    <th><?= htmlspecialchars($textes['admin_pseudo']) ?></th>
-                    <th><?= htmlspecialchars($textes['admin_email']) ?></th>
-                    <th><?= htmlspecialchars($textes['admin_role']) ?></th>
-                    <th><?= htmlspecialchars($textes['admin_date_inscription']) ?></th>
-                    <th><?= htmlspecialchars($textes['admin_actions']) ?></th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($comptes as $compte) { ?>
+        <!-- Le tableau dans une carte (on peut le faire défiler sur petit écran) -->
+        <div class="carte carte-tableau">
+            <table class="tableau">
+                <thead>
                     <tr>
-                        <td><?= htmlspecialchars($compte->getPseudo()) ?></td>
-                        <td><?= htmlspecialchars($compte->getEmail()) ?></td>
-                        <td><?= htmlspecialchars($compte->getRole()) ?></td>
-                        <td><?= htmlspecialchars($compte->getDateInscription()->format('d.m.Y')) ?></td>
-                        <td>
-                            <?php if ($compte->getId() === $_SESSION['id_compte']) { ?>
-                                -
-                            <?php } else { ?>
-                                <form method="post">
-                                    <input type="hidden" name="action" value="changer_role">
-                                    <input type="hidden" name="id_compte" value="<?= htmlspecialchars($compte->getId()) ?>">
-                                    <select name="role">
-                                        <?php foreach (Compte::ROLES as $role) { ?>
-                                            <option value="<?= htmlspecialchars($role) ?>" <?php if ($role === $compte->getRole()) { ?>selected<?php } ?>>
-                                                <?= htmlspecialchars($textes['admin_role_' . $role]) ?>
-                                            </option>
-                                        <?php } ?>
-                                    </select>
-                                    <button type="submit"><?= htmlspecialchars($textes['admin_enregistrer']) ?></button>
-                                </form>
-                                <a href="admin.php?supprimer=<?= htmlspecialchars($compte->getId()) ?>"><?= htmlspecialchars($textes['admin_supprimer']) ?></a>
-                            <?php } ?>
-                        </td>
+                        <th><?= htmlspecialchars($textes['admin_pseudo']) ?></th>
+                        <th><?= htmlspecialchars($textes['admin_email']) ?></th>
+                        <th><?= htmlspecialchars($textes['admin_role']) ?></th>
+                        <th><?= htmlspecialchars($textes['admin_date_inscription']) ?></th>
+                        <th><?= htmlspecialchars($textes['admin_actions']) ?></th>
                     </tr>
-                <?php } ?>
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    <?php foreach ($comptes as $compte) { ?>
+                        <tr>
+                            <td><?= htmlspecialchars($compte->getPseudo()) ?></td>
+                            <td><?= htmlspecialchars($compte->getEmail()) ?></td>
+                            <td><?= htmlspecialchars($compte->getRole()) ?></td>
+                            <td><?= htmlspecialchars($compte->getDateInscription()->format('d.m.Y')) ?></td>
+                            <td>
+                                <?php if ($compte->getId() === $_SESSION['id_compte']) { ?>
+                                    -
+                                <?php } else { ?>
+                                    <form method="post" class="formulaire-ligne">
+                                        <input type="hidden" name="action" value="changer_role">
+                                        <input type="hidden" name="id_compte" value="<?= htmlspecialchars($compte->getId()) ?>">
+                                        <select name="role" class="champ champ-petit">
+                                            <?php foreach (Compte::ROLES as $role) { ?>
+                                                <option value="<?= htmlspecialchars($role) ?>" <?php if ($role === $compte->getRole()) { ?>selected<?php } ?>>
+                                                    <?= htmlspecialchars($textes['admin_role_' . $role]) ?>
+                                                </option>
+                                            <?php } ?>
+                                        </select>
+                                        <button type="submit" class="bouton bouton-secondaire bouton-petit"><?= htmlspecialchars($textes['admin_enregistrer']) ?></button>
+                                    </form>
+                                    <a href="admin.php?supprimer=<?= htmlspecialchars($compte->getId()) ?>" class="lien-danger"><?= htmlspecialchars($textes['admin_supprimer']) ?></a>
+                                <?php } ?>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
     </main>
 
     <?php if (!$cookiesAcceptes) { ?>
