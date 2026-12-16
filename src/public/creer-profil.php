@@ -121,74 +121,150 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['creer_profil_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <p>
-        <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
-    </p>
+    <!-- Barre du haut : logo + information -->
+    <header class="barre-publique">
+        <a href="index.php" class="logo">
+            <span class="logo-rond"></span>
+            SoundMatch
+        </a>
+        <span class="barre-info"><?= htmlspecialchars($textes['creer_profil_barre']) ?></span>
+    </header>
 
-    <h1><?= htmlspecialchars($textes['creer_profil_titre']) ?></h1>
-    <p><?= htmlspecialchars($textes['creer_profil_intro']) ?></p>
+    <?php
+    // Nombre de questions, pour la barre de progression (question / total * 100)
+    $totalQuestions = 4;
+    ?>
 
-    <?php if (isset($erreurs['general'])) { ?>
-        <p><?= htmlspecialchars($erreurs['general']) ?></p>
-    <?php } ?>
+    <main class="page-profil">
+        <h1><?= htmlspecialchars($textes['creer_profil_titre']) ?></h1>
+        <p class="texte-doux"><?= htmlspecialchars($textes['creer_profil_intro']) ?></p>
 
-    <!-- enctype="multipart/form-data" : obligatoire pour envoyer un fichier (la photo) -->
-    <form method="post" enctype="multipart/form-data">
-        <!-- 1. Genre -->
-        <fieldset>
-            <legend><?= htmlspecialchars($textes['creer_profil_genre']) ?></legend>
-            <label>
-                <input type="radio" name="genre" value="femme" required <?php if ($genre === 'femme') { ?>checked<?php } ?>>
-                <?= htmlspecialchars($textes['genre_femme']) ?>
-            </label>
-            <label>
-                <input type="radio" name="genre" value="homme" <?php if ($genre === 'homme') { ?>checked<?php } ?>>
-                <?= htmlspecialchars($textes['genre_homme']) ?>
-            </label>
-            <label>
-                <input type="radio" name="genre" value="autre" <?php if ($genre === 'autre') { ?>checked<?php } ?>>
-                <?= htmlspecialchars($textes['genre_autre']) ?>
-            </label>
-            <?php if (isset($erreurs['genre'])) { ?>
-                <p><?= htmlspecialchars($erreurs['genre']) ?></p>
-            <?php } ?>
-        </fieldset>
+        <?php if (isset($erreurs['general'])) { ?>
+            <p class="message-erreur"><?= htmlspecialchars($erreurs['general']) ?></p>
+        <?php } ?>
 
-        <!-- 2. Date de naissance -->
-        <div>
-            <label for="date_naissance"><?= htmlspecialchars($textes['creer_profil_date']) ?></label>
-            <input type="date" id="date_naissance" name="date_naissance" required
-                value="<?= htmlspecialchars($dateNaissance) ?>">
-            <?php if (isset($erreurs['date_naissance'])) { ?>
-                <p><?= htmlspecialchars($erreurs['date_naissance']) ?></p>
-            <?php } ?>
-        </div>
+        <!-- enctype="multipart/form-data" : obligatoire pour envoyer un fichier (la photo) -->
+        <form method="post" enctype="multipart/form-data">
+            <!-- 1. Genre -->
+            <div class="question">
+                <div class="question-haut">
+                    <span><?= htmlspecialchars($textes['creer_profil_question']) ?> 1 · <?= htmlspecialchars($textes['creer_profil_etape_genre']) ?></span>
+                    <span>1 / <?= $totalQuestions ?></span>
+                </div>
+                <div class="progression">
+                    <div class="progression-remplie" style="width: <?= 1 / $totalQuestions * 100 ?>%"></div>
+                </div>
 
-        <!-- 3. Photo -->
-        <div>
-            <label for="photo"><?= htmlspecialchars($textes['creer_profil_photo']) ?></label>
-            <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required>
-            <?php if (isset($erreurs['photo'])) { ?>
-                <p><?= htmlspecialchars($erreurs['photo']) ?></p>
-            <?php } ?>
-        </div>
+                <div class="carte carte-question">
+                    <fieldset>
+                        <legend class="titre-question"><?= htmlspecialchars($textes['creer_profil_genre']) ?></legend>
+                        <label class="option">
+                            <input type="radio" name="genre" value="femme" required <?php if ($genre === 'femme') { ?>checked<?php } ?>>
+                            <?= htmlspecialchars($textes['genre_femme']) ?>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="genre" value="homme" <?php if ($genre === 'homme') { ?>checked<?php } ?>>
+                            <?= htmlspecialchars($textes['genre_homme']) ?>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="genre" value="autre" <?php if ($genre === 'autre') { ?>checked<?php } ?>>
+                            <?= htmlspecialchars($textes['genre_autre']) ?>
+                        </label>
+                        <?php if (isset($erreurs['genre'])) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreurs['genre']) ?></p>
+                        <?php } ?>
+                    </fieldset>
+                </div>
+            </div>
 
-        <!-- 4. Instagram -->
-        <div>
-            <label for="instagram"><?= htmlspecialchars($textes['creer_profil_instagram']) ?></label>
-            @<input type="text" id="instagram" name="instagram" required minlength="2" maxlength="31"
-                value="<?= htmlspecialchars($instagram) ?>">
-            <p><?= htmlspecialchars($textes['creer_profil_instagram_aide']) ?></p>
-            <?php if (isset($erreurs['instagram'])) { ?>
-                <p><?= htmlspecialchars($erreurs['instagram']) ?></p>
-            <?php } ?>
-        </div>
+            <!-- 2. Date de naissance -->
+            <div class="question">
+                <div class="question-haut">
+                    <span><?= htmlspecialchars($textes['creer_profil_question']) ?> 2 · <?= htmlspecialchars($textes['creer_profil_etape_age']) ?></span>
+                    <span>2 / <?= $totalQuestions ?></span>
+                </div>
+                <div class="progression">
+                    <div class="progression-remplie" style="width: <?= 2 / $totalQuestions * 100 ?>%"></div>
+                </div>
 
-        <button type="submit"><?= htmlspecialchars($textes['creer_profil_bouton']) ?></button>
-    </form>
+                <div class="carte carte-question">
+                    <label for="date_naissance" class="titre-question"><?= htmlspecialchars($textes['creer_profil_date']) ?></label>
+                    <input type="date" id="date_naissance" name="date_naissance" required class="champ"
+                        value="<?= htmlspecialchars($dateNaissance) ?>">
+                    <?php if (isset($erreurs['date_naissance'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['date_naissance']) ?></p>
+                    <?php } ?>
+                </div>
+            </div>
+
+            <!-- 3. Photo -->
+            <div class="question">
+                <div class="question-haut">
+                    <span><?= htmlspecialchars($textes['creer_profil_question']) ?> 3 · <?= htmlspecialchars($textes['creer_profil_etape_photo']) ?></span>
+                    <span>3 / <?= $totalQuestions ?></span>
+                </div>
+                <div class="progression">
+                    <div class="progression-remplie" style="width: <?= 3 / $totalQuestions * 100 ?>%"></div>
+                </div>
+
+                <div class="carte carte-question">
+                    <p class="titre-question"><?= htmlspecialchars($textes['creer_profil_photo_titre']) ?></p>
+                    <div class="photo-ligne">
+                        <!-- Cercle en pointillés (décoration) -->
+                        <div class="photo-cercle" aria-hidden="true">📷</div>
+                        <div>
+                            <!-- Le label sert de bouton : cliquer dessus ouvre le choix du fichier -->
+                            <label for="photo" class="bouton bouton-secondaire"><?= htmlspecialchars($textes['creer_profil_ajouter_photo']) ?></label>
+                            <!-- Le vrai champ : on voit seulement le nom du fichier choisi -->
+                            <input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required class="champ-fichier">
+                            <p class="aide"><?= htmlspecialchars($textes['creer_profil_photo']) ?></p>
+                        </div>
+                    </div>
+                    <?php if (isset($erreurs['photo'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['photo']) ?></p>
+                    <?php } ?>
+                </div>
+            </div>
+
+            <!-- 4. Instagram -->
+            <div class="question">
+                <div class="question-haut">
+                    <span><?= htmlspecialchars($textes['creer_profil_question']) ?> 4 · <?= htmlspecialchars($textes['creer_profil_etape_instagram']) ?></span>
+                    <span>4 / <?= $totalQuestions ?></span>
+                </div>
+                <div class="progression">
+                    <div class="progression-remplie" style="width: <?= 4 / $totalQuestions * 100 ?>%"></div>
+                </div>
+
+                <div class="carte carte-question">
+                    <label for="instagram" class="titre-question"><?= htmlspecialchars($textes['creer_profil_instagram']) ?></label>
+                    <!-- Le @ est affiché devant le champ -->
+                    <div class="champ-instagram">
+                        <span>@</span><input type="text" id="instagram" name="instagram" required minlength="2" maxlength="31" class="champ"
+                            value="<?= htmlspecialchars($instagram) ?>">
+                    </div>
+                    <p class="aide"><?= htmlspecialchars($textes['creer_profil_instagram_aide']) ?></p>
+                    <?php if (isset($erreurs['instagram'])) { ?>
+                        <p class="message-erreur"><?= htmlspecialchars($erreurs['instagram']) ?></p>
+                    <?php } ?>
+
+                    <!-- Bas de la carte : petit texte d'aide + bouton d'envoi -->
+                    <div class="bas-question">
+                        <p class="aide"><?= htmlspecialchars($textes['creer_profil_bouton_aide']) ?></p>
+                        <button type="submit" class="bouton"><?= htmlspecialchars($textes['creer_profil_bouton']) ?> →</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
 
     <?php if (!$cookiesAcceptes) { ?>
         <p>

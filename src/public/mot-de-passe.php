@@ -65,63 +65,73 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['mdp_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <?php require __DIR__ . '/../includes/entete.php'; ?>
 
-    <main>
-        <a href="reglages.php"><?= htmlspecialchars($textes['mdp_retour']) ?></a>
-        <h1><?= htmlspecialchars($textes['mdp_titre']) ?></h1>
+    <main class="page-centree">
+        <div class="carte">
+            <a href="reglages.php" class="lien-retour"><?= htmlspecialchars($textes['mdp_retour']) ?></a>
+            <h1><?= htmlspecialchars($textes['mdp_titre']) ?></h1>
 
-        <?php if ($succes) { ?>
-            <!-- Écran de succès -->
-            <p><?= htmlspecialchars($textes['mdp_succes']) ?></p>
-            <a href="reglages.php"><?= htmlspecialchars($textes['mdp_retour']) ?></a>
-        <?php } else { ?>
-            <form method="post">
-                <!-- 1. Mot de passe actuel -->
-                <div>
-                    <label for="mot_de_passe_actuel"><?= htmlspecialchars($textes['mdp_actuel']) ?></label>
-                    <input type="password" id="mot_de_passe_actuel" name="mot_de_passe_actuel"
-                        required autocomplete="current-password">
-                    <?php if (isset($erreurs['actuel'])) { ?>
-                        <p><?= htmlspecialchars($erreurs['actuel']) ?></p>
-                    <?php } ?>
-                    <a href="mot-de-passe-oublie.php"><?= htmlspecialchars($textes['mdp_oublie_lien']) ?></a>
-                </div>
+            <?php if ($succes) { ?>
+                <!-- Écran de succès -->
+                <p class="message-succes"><?= htmlspecialchars($textes['mdp_succes']) ?></p>
+                <a href="reglages.php" class="bouton bouton-large"><?= htmlspecialchars($textes['mdp_retour']) ?></a>
+            <?php } else { ?>
+                <form method="post">
+                    <!-- 1. Mot de passe actuel -->
+                    <div class="groupe-champ">
+                        <label for="mot_de_passe_actuel"><?= htmlspecialchars($textes['mdp_actuel']) ?></label>
+                        <input type="password" id="mot_de_passe_actuel" name="mot_de_passe_actuel"
+                            required autocomplete="current-password" class="champ">
+                        <?php if (isset($erreurs['actuel'])) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreurs['actuel']) ?></p>
+                        <?php } ?>
+                        <a href="mot-de-passe-oublie.php" class="aide"><?= htmlspecialchars($textes['mdp_oublie_lien']) ?></a>
+                    </div>
 
-                <!-- 2. Nouveau mot de passe -->
-                <div>
-                    <label for="nouveau_mot_de_passe"><?= htmlspecialchars($textes['mdp_nouveau']) ?></label>
-                    <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe"
-                        required minlength="10" autocomplete="new-password">
-                    <ul>
-                        <li><?= htmlspecialchars($textes['inscription_regle_longueur']) ?></li>
-                        <li><?= htmlspecialchars($textes['inscription_regle_majuscule']) ?></li>
-                        <li><?= htmlspecialchars($textes['inscription_regle_chiffre']) ?></li>
-                        <li><?= htmlspecialchars($textes['inscription_regle_special']) ?></li>
-                        <li><?= htmlspecialchars($textes['mdp_regle_different']) ?></li>
-                    </ul>
-                    <?php if (isset($erreurs['nouveau'])) { ?>
-                        <p><?= htmlspecialchars($erreurs['nouveau']) ?></p>
-                    <?php } ?>
-                </div>
+                    <!-- 2. Nouveau mot de passe -->
+                    <div class="groupe-champ">
+                        <label for="nouveau_mot_de_passe"><?= htmlspecialchars($textes['mdp_nouveau']) ?></label>
+                        <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe"
+                            required minlength="10" autocomplete="new-password" class="champ">
+                        <ul class="aide">
+                            <li><?= htmlspecialchars($textes['inscription_regle_longueur']) ?></li>
+                            <li><?= htmlspecialchars($textes['inscription_regle_majuscule']) ?></li>
+                            <li><?= htmlspecialchars($textes['inscription_regle_chiffre']) ?></li>
+                            <li><?= htmlspecialchars($textes['inscription_regle_special']) ?></li>
+                            <li><?= htmlspecialchars($textes['mdp_regle_different']) ?></li>
+                        </ul>
+                        <?php if (isset($erreurs['nouveau'])) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreurs['nouveau']) ?></p>
+                        <?php } ?>
+                    </div>
 
-                <!-- 3. Confirmation -->
-                <div>
-                    <label for="confirmation"><?= htmlspecialchars($textes['mdp_confirmation']) ?></label>
-                    <input type="password" id="confirmation" name="confirmation"
-                        required minlength="10" autocomplete="new-password">
-                    <?php if (isset($erreurs['confirmation'])) { ?>
-                        <p><?= htmlspecialchars($erreurs['confirmation']) ?></p>
-                    <?php } ?>
-                </div>
+                    <!-- 3. Confirmation -->
+                    <div class="groupe-champ">
+                        <label for="confirmation"><?= htmlspecialchars($textes['mdp_confirmation']) ?></label>
+                        <input type="password" id="confirmation" name="confirmation"
+                            required minlength="10" autocomplete="new-password" class="champ">
+                        <?php if (isset($erreurs['confirmation'])) { ?>
+                            <p class="message-erreur"><?= htmlspecialchars($erreurs['confirmation']) ?></p>
+                        <?php } ?>
+                    </div>
 
-                <a href="reglages.php"><?= htmlspecialchars($textes['mdp_annuler']) ?></a>
-                <button type="submit"><?= htmlspecialchars($textes['mdp_bouton']) ?></button>
-            </form>
-        <?php } ?>
+                    <!-- Annuler à gauche, Enregistrer à droite -->
+                    <div class="boutons-formulaire">
+                        <a href="reglages.php" class="bouton bouton-secondaire"><?= htmlspecialchars($textes['mdp_annuler']) ?></a>
+                        <button type="submit" class="bouton"><?= htmlspecialchars($textes['mdp_bouton']) ?></button>
+                    </div>
+                </form>
+            <?php } ?>
+        </div>
     </main>
 
     <?php if (!$cookiesAcceptes) { ?>

@@ -24,6 +24,9 @@ return [
     'inscription_bouton' => 'Create my account',
     'inscription_deja_compte' => 'Already have an account?',
     'inscription_lien_connexion' => 'Log in',
+    'inscription_sur_titre' => 'Welcome to SoundMatch',
+    'inscription_accroche' => 'Meet someone who vibes on the same frequency.',
+    'inscription_accroche_texte' => 'Listen to 30-second clips, keep the ones you like, and discover the people whose music taste matches yours.',
     'placeholder_email' => 'you@mail.com',
     'placeholder_pseudo' => 'e.g. lea.vinyl',
 
@@ -42,6 +45,9 @@ return [
     'connexion_bouton' => 'Log in',
     'connexion_pas_de_compte' => "Don't have an account yet?",
     'connexion_lien_inscription' => 'Create an account',
+    'connexion_sur_titre' => 'Good to see you again',
+    'connexion_accroche' => 'Your music is waiting.',
+    'connexion_accroche_texte' => 'Log in to continue your listening sessions and find the people who share your taste.',
 
     // Log-in errors
     'erreur_champs_vides' => 'Enter your email address (or username) and your password.',
@@ -102,6 +108,15 @@ return [
     'creer_profil_instagram' => 'Your Instagram',
     'creer_profil_instagram_aide' => 'You choose who sees it: your Instagram is never public, you decide which match you show it to.',
     'creer_profil_bouton' => 'Create my profile',
+    'creer_profil_barre' => 'Profile creation · all questions are required',
+    'creer_profil_question' => 'Question',
+    'creer_profil_etape_genre' => 'Gender',
+    'creer_profil_etape_age' => 'Age',
+    'creer_profil_etape_photo' => 'Picture',
+    'creer_profil_etape_instagram' => 'Instagram',
+    'creer_profil_photo_titre' => 'Your profile picture',
+    'creer_profil_ajouter_photo' => '+ Add a picture',
+    'creer_profil_bouton_aide' => 'You can change your picture and your Instagram later in the settings.',
     'erreur_genre' => 'Choose an answer to continue.',
     'erreur_date_naissance' => 'Enter a valid date of birth.',
     'erreur_age' => 'Sorry, SoundMatch is only for people aged 18 and over.',
@@ -185,6 +200,7 @@ return [
     'matchs_partager' => '+ Share mine',
     'matchs_partage_ok' => 'Shared ✓',
     'matchs_details' => 'Compatibility and date ideas →',
+    'matchs_intro' => 'The people whose music taste is closest to yours, from the most to the least compatible. You choose who you share your Instagram with.',
 
     // Access denied (403)
     'acces_refuse_titre' => 'Access denied',

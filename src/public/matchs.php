@@ -117,64 +117,107 @@ foreach ($matchManager->getMatchsByProfilId($monProfil->getId()) as $match) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['matchs_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <?php require __DIR__ . '/../includes/entete.php'; ?>
 
-    <main>
-        <h1><?= htmlspecialchars($textes['matchs_titre']) ?></h1>
-        <a href="session.php"><?= htmlspecialchars($textes['session_nouvelle']) ?></a>
+    <main class="page-matchs">
+        <!-- En-tête : texte à gauche, bouton à droite -->
+        <div class="matchs-entete">
+            <div>
+                <p class="sur-titre"><?= htmlspecialchars($textes['menu_matchs']) ?></p>
+                <h1><?= htmlspecialchars($textes['matchs_titre']) ?></h1>
+                <p class="texte-doux"><?= htmlspecialchars($textes['matchs_intro']) ?></p>
+            </div>
+            <a href="session.php" class="bouton"><?= htmlspecialchars($textes['session_nouvelle']) ?></a>
+        </div>
 
-        <!-- Filtres -->
-        <nav>
-            <a href="matchs.php?filtre=tous"><?= htmlspecialchars($textes['matchs_filtre_tous']) ?> (<?= htmlspecialchars($nbTous) ?>)</a>
-            <a href="matchs.php?filtre=recus"><?= htmlspecialchars($textes['matchs_filtre_recus']) ?> (<?= htmlspecialchars($nbRecus) ?>)</a>
-            <a href="matchs.php?filtre=echanges"><?= htmlspecialchars($textes['matchs_filtre_echanges']) ?> (<?= htmlspecialchars($nbEchanges) ?>)</a>
+        <!-- Filtres (le filtre choisi est dans une pilule) -->
+        <nav class="filtres">
+            <?php if ($filtre === 'tous') { ?>
+                <a href="matchs.php?filtre=tous" class="lien-actif"><?= htmlspecialchars($textes['matchs_filtre_tous']) ?> (<?= htmlspecialchars($nbTous) ?>)</a>
+            <?php } else { ?>
+                <a href="matchs.php?filtre=tous"><?= htmlspecialchars($textes['matchs_filtre_tous']) ?> (<?= htmlspecialchars($nbTous) ?>)</a>
+            <?php } ?>
+            <?php if ($filtre === 'recus') { ?>
+                <a href="matchs.php?filtre=recus" class="lien-actif"><?= htmlspecialchars($textes['matchs_filtre_recus']) ?> (<?= htmlspecialchars($nbRecus) ?>)</a>
+            <?php } else { ?>
+                <a href="matchs.php?filtre=recus"><?= htmlspecialchars($textes['matchs_filtre_recus']) ?> (<?= htmlspecialchars($nbRecus) ?>)</a>
+            <?php } ?>
+            <?php if ($filtre === 'echanges') { ?>
+                <a href="matchs.php?filtre=echanges" class="lien-actif"><?= htmlspecialchars($textes['matchs_filtre_echanges']) ?> (<?= htmlspecialchars($nbEchanges) ?>)</a>
+            <?php } else { ?>
+                <a href="matchs.php?filtre=echanges"><?= htmlspecialchars($textes['matchs_filtre_echanges']) ?> (<?= htmlspecialchars($nbEchanges) ?>)</a>
+            <?php } ?>
         </nav>
 
         <?php if ($nbTous === 0) { ?>
-            <p><?= htmlspecialchars($textes['accueil_aucun_match']) ?></p>
+            <p class="texte-doux"><?= htmlspecialchars($textes['accueil_aucun_match']) ?></p>
         <?php } else if (empty($cartes)) { ?>
-            <p><?= htmlspecialchars($textes['matchs_aucun_filtre']) ?></p>
+            <p class="texte-doux"><?= htmlspecialchars($textes['matchs_aucun_filtre']) ?></p>
         <?php } ?>
 
-        <!-- Une carte par match, de la plus compatible à la moins compatible -->
-        <?php foreach ($cartes as $carte) { ?>
-            <article>
-                <img src="<?= htmlspecialchars($carte['photo']) ?>" alt="<?= htmlspecialchars($carte['pseudo']) ?>" width="80">
-                <h2>
-                    <?= htmlspecialchars($carte['pseudo']) ?>,<?= htmlspecialchars($carte['age']) ?>
-                    <?php if ($carte['ville'] !== null) { ?>· <?= htmlspecialchars($carte['ville']) ?><?php } ?>
-                </h2>
-                <p><?= htmlspecialchars($carte['score']) ?> %<?= htmlspecialchars($textes['matchs_compatibilite']) ?></p>
-                <p><?= htmlspecialchars($carte['sons_communs']) ?><?= htmlspecialchars($textes['matchs_sons_communs']) ?></p>
+        <!-- Une carte par match, de la plus compatible à la moins compatible (grille de 3 colonnes) -->
+        <div class="grille-cartes-matchs">
+            <?php foreach ($cartes as $carte) { ?>
+                <article class="carte carte-match-liste">
+                    <!-- Photo, nom et pourcentage sur une ligne -->
+                    <div class="match-haut">
+                        <img src="<?= htmlspecialchars($carte['photo']) ?>" alt="<?= htmlspecialchars($carte['pseudo']) ?>" width="80" class="match-photo">
+                        <h2 class="match-identite">
+                            <span class="match-pseudo"><?= htmlspecialchars($carte['pseudo']) ?></span>
+                            <span class="match-infos">
+                                <?= htmlspecialchars($carte['age']) ?> <?= htmlspecialchars($textes['accueil_ans']) ?>
+                                <?php if ($carte['ville'] !== null) { ?>· <?= htmlspecialchars($carte['ville']) ?><?php } ?>
+                            </span>
+                        </h2>
+                        <p class="match-score">
+                            <?= htmlspecialchars($carte['score']) ?>%
+                            <span class="match-score-texte"><?= htmlspecialchars($textes['matchs_compatibilite']) ?></span>
+                        </p>
+                    </div>
 
-                <!-- Badge Instagram -->
-                <p><?= htmlspecialchars($textes['matchs_etat_' . $carte['etat']]) ?></p>
+                    <!-- Barre de compatibilité : la largeur = le pourcentage (calculé en PHP) -->
+                    <div class="barre-compat">
+                        <div class="barre-compat-remplie" style="width: <?= htmlspecialchars($carte['score']) ?>%"></div>
+                    </div>
+                    <p class="aide"><?= htmlspecialchars($carte['sons_communs']) ?> <?= htmlspecialchars($textes['matchs_sons_communs']) ?></p>
 
-                <!-- Lui/elle vers moi -->
-                <p>
-                    <?= htmlspecialchars($carte['pseudo']) ?> →<?= htmlspecialchars($textes['matchs_toi']) ?> :
-                    <?php if ($carte['il_ma_partage']) { ?>
-                        <a href="https://instagram.com/<?= htmlspecialchars($carte['instagram']) ?>" target="_blank" rel="noopener">@<?= htmlspecialchars($carte['instagram']) ?> ↗</a>
-                    <?php } else { ?>
-                        <?= htmlspecialchars($textes['matchs_pas_partage']) ?>
-                    <?php } ?>
-                </p>
+                    <!-- Partie Instagram -->
+                    <div class="bloc-instagram">
+                        <!-- Badge Instagram -->
+                        <p class="badge-insta"><?= htmlspecialchars($textes['matchs_etat_' . $carte['etat']]) ?></p>
 
-                <!-- Moi vers lui/elle -->
-                <form method="post">
-                    <?= htmlspecialchars($textes['matchs_toi']) ?> → <?= htmlspecialchars($carte['pseudo']) ?> :
-                    <input type="hidden" name="filtre" value="<?= htmlspecialchars($filtre) ?>">
-                    <button type="submit" name="partager" value="<?= htmlspecialchars($carte['id_profil']) ?>">
-                        <?php if ($carte['jai_partage']) { ?><?= htmlspecialchars($textes['matchs_partage_ok']) ?><?php } else { ?><?= htmlspecialchars($textes['matchs_partager']) ?><?php } ?>
-                    </button>
-                </form>
+                        <!-- Lui/elle vers moi -->
+                        <p class="ligne-insta">
+                            <?= htmlspecialchars($carte['pseudo']) ?> → <?= htmlspecialchars($textes['matchs_toi']) ?> :
+                            <?php if ($carte['il_ma_partage']) { ?>
+                                <a href="https://instagram.com/<?= htmlspecialchars($carte['instagram']) ?>" target="_blank" rel="noopener">@<?= htmlspecialchars($carte['instagram']) ?> ↗</a>
+                            <?php } else { ?>
+                                <span class="texte-doux"><?= htmlspecialchars($textes['matchs_pas_partage']) ?></span>
+                            <?php } ?>
+                        </p>
 
-                <a href="compatibilite.php?id=<?= htmlspecialchars($carte['id_match']) ?>"><?= htmlspecialchars($textes['matchs_details']) ?></a>
-            </article>
-        <?php } ?>
+                        <!-- Moi vers lui/elle -->
+                        <form method="post" class="ligne-insta">
+                            <?= htmlspecialchars($textes['matchs_toi']) ?> → <?= htmlspecialchars($carte['pseudo']) ?> :
+                            <input type="hidden" name="filtre" value="<?= htmlspecialchars($filtre) ?>">
+                            <button type="submit" name="partager" value="<?= htmlspecialchars($carte['id_profil']) ?>" class="bouton bouton-secondaire bouton-petit">
+                                <?php if ($carte['jai_partage']) { ?><?= htmlspecialchars($textes['matchs_partage_ok']) ?><?php } else { ?><?= htmlspecialchars($textes['matchs_partager']) ?><?php } ?>
+                            </button>
+                        </form>
+                    </div>
+
+                    <a href="compatibilite.php?id=<?= htmlspecialchars($carte['id_match']) ?>" class="bouton bouton-large"><?= htmlspecialchars($textes['matchs_details']) ?></a>
+                </article>
+            <?php } ?>
+        </div>
     </main>
 
     <?php if (!$cookiesAcceptes) { ?>

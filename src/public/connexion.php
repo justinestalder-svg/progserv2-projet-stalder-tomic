@@ -84,42 +84,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($textes['connexion_titre']) ?> | SoundMatch</title>
+    <!-- Polices de la maquette (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <p>
-        <a href="?langue=fr"><?= htmlspecialchars($textes['francais']) ?></a> | <a href="?langue=en"><?= htmlspecialchars($textes['anglais']) ?></a>
-    </p>
+    <!-- Barre du haut : logo + langue -->
+    <?php require __DIR__ . '/../includes/entete-visiteur.php'; ?>
 
-    <h1><?= htmlspecialchars($textes['connexion_titre']) ?></h1>
-
-    <?php if ($erreur !== null) { ?>
-        <p><?= htmlspecialchars($erreur) ?></p>
-    <?php } ?>
-
-    <form method="post">
-        <div>
-            <label for="identifiant"><?= htmlspecialchars($textes['connexion_identifiant']) ?></label>
-            <input type="text" id="identifiant" name="identifiant" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>"
-                required maxlength="255" autocomplete="username"
-                value="<?= htmlspecialchars($identifiant) ?>">
+    <main class="page-auth">
+        <!-- Colonne de gauche : le texte d'accueil -->
+        <div class="auth-texte">
+            <p class="sur-titre"><?= htmlspecialchars($textes['connexion_sur_titre']) ?></p>
+            <p class="grand-titre"><?= htmlspecialchars($textes['connexion_accroche']) ?></p>
+            <p class="texte-doux"><?= htmlspecialchars($textes['connexion_accroche_texte']) ?></p>
         </div>
 
-        <div>
-            <label for="mot_de_passe"><?= htmlspecialchars($textes['connexion_mot_de_passe']) ?></label>
-            <!-- On ne remet jamais le mot de passe dans le champ après une erreur -->
-            <input type="password" id="mot_de_passe" name="mot_de_passe"
-                required autocomplete="current-password">
-            <a href="mot-de-passe-oublie.php"><?= htmlspecialchars($textes['connexion_mdp_oublie']) ?></a>
+        <!-- Colonne de droite : le formulaire dans une carte -->
+        <div class="carte carte-formulaire">
+            <h1><?= htmlspecialchars($textes['connexion_titre']) ?></h1>
+
+            <?php if ($erreur !== null) { ?>
+                <p class="message-erreur"><?= htmlspecialchars($erreur) ?></p>
+            <?php } ?>
+
+            <form method="post">
+                <div class="groupe-champ">
+                    <label for="identifiant"><?= htmlspecialchars($textes['connexion_identifiant']) ?></label>
+                    <input type="text" id="identifiant" name="identifiant" placeholder="<?= htmlspecialchars($textes['placeholder_email']) ?>"
+                        required maxlength="255" autocomplete="username" class="champ"
+                        value="<?= htmlspecialchars($identifiant) ?>">
+                </div>
+
+                <div class="groupe-champ">
+                    <label for="mot_de_passe"><?= htmlspecialchars($textes['connexion_mot_de_passe']) ?></label>
+                    <!-- On ne remet jamais le mot de passe dans le champ après une erreur -->
+                    <input type="password" id="mot_de_passe" name="mot_de_passe"
+                        required autocomplete="current-password" class="champ">
+                    <a href="mot-de-passe-oublie.php" class="aide"><?= htmlspecialchars($textes['connexion_mdp_oublie']) ?></a>
+                </div>
+
+                <button type="submit" class="bouton bouton-large"><?= htmlspecialchars($textes['connexion_bouton']) ?></button>
+            </form>
+
+            <div class="bas-carte bas-carte-deux">
+                <span><?= htmlspecialchars($textes['connexion_pas_de_compte']) ?></span>
+                <a href="inscription.php"><?= htmlspecialchars($textes['connexion_lien_inscription']) ?></a>
+            </div>
         </div>
-
-        <button type="submit"><?= htmlspecialchars($textes['connexion_bouton']) ?></button>
-    </form>
-
-    <div>
-        <span><?= htmlspecialchars($textes['connexion_pas_de_compte']) ?></span>
-        <a href="inscription.php"><?= htmlspecialchars($textes['connexion_lien_inscription']) ?></a>
-    </div>
+    </main>
 </body>
 
 <?php if (!$cookiesAcceptes) { ?>
